@@ -1,0 +1,18 @@
+[
+ {"img":"frames/slide-1.png","say":"Meet Binnie. Binnie can't sleep until San Francisco's bins are sorted right. This is Binsomnia S F, for challenge two: teach the bin."},
+ {"img":"frames/slide-2.png","say":"Sorting in San Francisco is confusing. Greasy pizza boxes go in green, plastic bags never go in blue, and batteries ride on top of the black bin. Bins never talk back, so one wrong item spoils a load and nobody learns why. And under S B thirteen eighty-three, businesses have to prove they compost and donate food."},
+ {"img":"frames/slide-3.png","say":"Binsomnia closes that loop, on any phone."},
+ {"img":"shots/01-home.png","t":"Home","s":"Accuracy, clean score, meals donated, bin night","say":"Home shows your sort accuracy, bin clean score, meals donated, and the countdown to bin night."},
+ {"img":"shots/03-scan-guess.png","t":"Scan","s":"Quiz mode: guess the bin first","say":"Scan an item. Quiz mode makes you guess first. Greasy pizza box?"},
+ {"img":"shots/04-scan-right.png","t":"Instant answer","s":"Tap Hear it and Binnie reads it aloud","say":"Green. Nailed it. Tap Hear it, and Binnie reads the answer out loud."},
+ {"img":"shots/ai-3.png","t":"AI photo scan","s":"Base44 function + InvokeLLM, 35 SF items","say":"Or snap a photo. A Base44 backend function sends it to the A I, which picks the item from thirty-five San Francisco items.","optional":true},
+ {"img":"shots/05-doctor.png","t":"Bin Doctor","s":"Tap what's actually in the bin","say":"Bin Doctor checks a real bin. Tap what's inside."},
+ {"img":"shots/06-doctor-fix.png","t":"Clean score + fix list","s":"Where each wrong item really goes","say":"You get a clean score, and a fix list that says where each wrong item really goes."},
+ {"img":"shots/07-tag.png","t":"Feedback tag","s":"English, Spanish, Chinese. Tape it on the bin.","say":"Then print a feedback tag in English, Spanish and Chinese, and tape it on the bin. Now the bin talks back."},
+ {"img":"shots/10-sprint.png","t":"Train the team","s":"Quiz, certificate, 30-second Sort Sprint","say":"Train the team with a quiz, a certificate, and Sort Sprint, a thirty second sorting game."},
+ {"img":"shots/11-donate.png","t":"Donate food","s":"Safety checklist + SB 1383 log","say":"Donate logs surplus food with a safety checklist, ready for S B thirteen eighty-three records."},
+ {"img":"shots/12-tools.png","t":"Tools","s":"Bin night reminders, trilingual signs","say":"Tools sets bin night reminders and prints trilingual signs."},
+ {"img":"frames/slide-4.png","say":"Scan, learn, check, tag, train. That's the feedback loop."},
+ {"img":"frames/slide-5.png","say":"It's one H T M L app you can install. It works offline, and syncs through Base44, so every phone in the building shares the same logs."},
+ {"img":"frames/slide-6.png","say":"Now Binnie can sleep. Try it at the link on screen."}
+]
