@@ -76,6 +76,14 @@ binsomnia-sf/
 - **Offline status (after that check):** the Home sticker says "Offline" when there's no internet, and Tools says logs are saved on the device. When the internet comes back, the app reconnects to Base44 and syncs what you logged offline by itself, with no reload. Tested locally by faking offline/online. Redeploy to put this on the live site.
 - To try it on your phone: open the live link, then Share > Add to Home Screen (iPhone) or Install app (Android).
 
+## Round 3: standout feature + demo (Dec 5, ~3:50 PM)
+
+- **AI Bin Audit** (new `base44/functions/audit-bin`): in Bin Doctor, one photo of an open bin, and AI lists every known item inside. Then you get a contamination score, a fix list, and a feedback tag. Tested live: a drawn messy blue bin came back with all 5 items (bag, glass, pizza box, cardboard, can) in about 2s.
+- **Hear it** (reads the answer aloud) and a **trilingual feedback tag** you can print.
+- **Slides:** `site/slides.html` (live at /slides.html). Arrow keys or click to move.
+- **Demo video:** `demo/binsomnia-demo.mp4` (1:45). Rebuild with `demo/build.sh`. It uses ElevenLabs if `ELEVENLABS_API_KEY` is in `.env.local`, otherwise the macOS voice.
+- What other projects do vs us: RecycAI, Bin-Go and Trash Sorter classify one item per photo. We audit the whole bin and close the loop with the people using it.
+
 ## How to change and redeploy
 
 1. Edit `site/index.html`.

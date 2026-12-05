@@ -7,6 +7,22 @@ const out=process.argv[2], mode=process.argv[3]||'local';
   p.on('pageerror',e=>console.log('pageerror',e.message));
   const shot=async(n,wait=700)=>{await p.waitForTimeout(wait);await p.screenshot({path:`${out}/${n}.png`});console.log('shot',n)};
   const A=(a,v)=>p.evaluate(([a,v])=>{window.print=()=>{};act(a,v);render()},[a,v]);
+  if(mode==='audit'){
+    await p.goto('https://binsomnia-sf-7899f924.base44.app/',{waitUntil:'networkidle'});
+    await p.waitForFunction(()=>B44.st==='on',null,{timeout:30000});
+    await A('go','doctor'); await A('docbin','recycle');
+    await p.setInputFiles('#docphoto',process.argv[4]);
+    await p.waitForFunction(()=>!!docPhoto,null,{timeout:10000}); await p.evaluate(()=>render());
+    await p.evaluate(()=>document.querySelector('[data-a="audit:1"]').scrollIntoView({block:'center'}));
+    await A('audit'); await shot('audit-1',1500);
+    const t0=Date.now(); await p.waitForFunction(()=>!AUDITBUSY,null,{timeout:120000});
+    console.log('audit secs',(Date.now()-t0)/1000,'seen',await p.evaluate(()=>JSON.stringify(S.docSeen)));
+    await p.evaluate(()=>{const e=document.querySelector('.fix')||document.querySelector('[data-a="tag:1"]');e&&e.scrollIntoView({block:'center'})});
+    await shot('audit-2',900);
+    await p.evaluate(()=>scrollTo(0,0)); await p.evaluate(()=>{const e=document.querySelector('[data-a="audit:1"]');e&&e.scrollIntoView({block:'start'})}); await shot('audit-3',600);
+    await A('tag'); await p.emulateMedia({media:'print'}); await shot('audit-tag',400);
+    await b.close();return;
+  }
   if(mode==='ai'){
     await p.goto('https://binsomnia-sf-7899f924.base44.app/',{waitUntil:'networkidle'});
     await p.waitForFunction(()=>B44.st==='on',null,{timeout:30000});
