@@ -80,7 +80,7 @@ binsomnia-sf/
 2. Test locally: open the file in a browser. Add `?local=1` to the URL to skip the Base44 connection.
 3. Deploy to Base44. The CLI is already logged in as your SJSU account.
    ```bash
-   cd ~/Downloads/binsomnia-sf && npx base44 deploy --yes
+   cd ~/Downloads/binsomnia-sf && npx base44 deploy --yes --no-build
    ```
 4. Push to GitHub.
    ```bash

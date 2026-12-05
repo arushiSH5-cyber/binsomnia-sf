@@ -28,7 +28,7 @@ The SF rules come from SF Environment and Recology guides. Batteries go in a cle
 
 ```bash
 npx base44 login
-npx base44 deploy
+npx base44 deploy --no-build
 ```
 
 To try it locally, open `site/index.html` in a browser. Add `?local=1` to the URL to skip the Base44 connection.
