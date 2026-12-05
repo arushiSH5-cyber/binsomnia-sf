@@ -1,6 +1,6 @@
 # Binsomnia SF: handoff
 
-Last updated: Sat Dec 5, 2026, ~2:50 PM PT
+Last updated: Sat Dec 5, 2026, ~3:10 PM PT
 
 ## Links
 
@@ -18,6 +18,9 @@ Last updated: Sat Dec 5, 2026, ~2:50 PM PT
 ```
 binsomnia-sf/
   site/index.html                         the whole app (HTML + CSS + JS, no build step)
+  site/manifest.webmanifest               install info (name, colors, icons)
+  site/sw.js                              service worker: offline support
+  site/icons/                             Binnie app icon (svg, 512, 192, 180)
   base44/config.jsonc                     Base44 project config (site served from ./site)
   base44/.app.jsonc                       app ID link, gitignored, do not commit
   base44/entities/*.jsonc                 BinCheck, Donation, TrainingResult, Settings
@@ -63,6 +66,14 @@ binsomnia-sf/
 - The HTML auto-connects with the built-in app ID. It pushes local records first, then pulls all records.
 - Tested live: a TrainingResult synced (test record then deleted), and the AI scan worked (a banana drawing came back as `banana`, about 17s).
 
+## Round 2 (after the first push)
+
+- **Installable and works offline.** A manifest, a service worker and a Binnie app icon. Add to Home Screen on iPhone or Install on Android. Pages load from the network first and fall back to the cache offline. Base44 API calls are never cached, and logs still save on the device and sync when back online.
+- **Faster AI scan.** The photo sent to the AI is now 640px instead of 1024px, so it uploads and reads faster. Answers are remembered per photo (last 40), so the same photo is instant the second time.
+- **7 more SF items (35 total):** tea bags and labeled compostable cups/forks (green), empty aerosol cans (blue), plastic forks and straws, rubber gloves, cigarette butts (black), and needles/sharps (special).
+- Tested locally at 390px: service worker active, all 6 files cached, 35 items listed, no sideways scroll, AI cache hit on the second scan.
+- **Not yet checked on the live site.** It needs a redeploy (command below). After deploying, open the live link on your phone and try Add to Home Screen.
+
 ## How to change and redeploy
 
 1. Edit `site/index.html`.
@@ -101,6 +112,5 @@ binsomnia-sf/
 ## Ideas if you have time
 
 - Lock down the RLS and add sign-in, per building or team.
-- Make the AI faster by using a smaller image or caching results.
-- Add a PWA manifest and service worker so it works offline and can be installed.
-- Add more SF items to `ITEMS` in `site/index.html`.
+- Make the AI faster still (the Base44 LLM call itself is most of the wait).
+- Add more SF items to `ITEMS` in `site/index.html` (check each at sfrecycles.org first).

@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#F3EBFF" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="Binsomnia" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <title>Binsomnia SF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -261,6 +264,8 @@ const BINS={
 // [id, name, bin, how-to, search words]
 const ITEMS=[
  ['banana','Banana peel','compost','All food scraps go in green, peels included.','fruit food scraps'],
+ ['tea','Tea bags','compost','Paper tea bags go in green with your food scraps.','tea bag'],
+ ['compostable','Compostable cups and forks','compost','Only ones labeled "compostable" go in green. Plain plastic ones do not.','bpi compostable cup fork utensil'],
  ['coffee','Coffee grounds and filters','compost','Grounds and paper filters go in green.','tea grounds filter'],
  ['meat','Meat, bones, and shells','compost','SF composts meat, bones, and crab or oyster shells. Green bin.','chicken fish bone shell'],
  ['pizza','Greasy pizza box','compost','Food-soiled paper and cardboard go in green.','cardboard grease box'],
@@ -274,17 +279,22 @@ const ITEMS=[
  ['can','Cans and foil','recycle','Empty metal cans and clean foil go in blue.','aluminum tin soda'],
  ['plastic','Hard plastic containers','recycle','Tubs, clamshells, and bottles: empty, then blue.','bottle tub clamshell'],
  ['lid','Coffee cup lid','recycle','Plastic lids go in blue.','lid'],
+ ['aerosol','Empty aerosol cans','recycle','Only when fully empty. Spray cans go in blue.','spray can hairspray whipped cream'],
  ['carton','Milk and juice cartons','recycle','Empty cartons go in blue.','milk juice carton'],
  ['bags','Plastic bags','special','Do not put plastic bags in the blue bin. They jam the sorting machines. Use grocery-store take-back or reuse them.','bag film grocery'],
  ['chips','Chip bags and candy wrappers','landfill','Foil-lined snack bags go in black.','chips candy wrapper mylar'],
  ['foam','Styrofoam','landfill','Food-soiled foam goes in black. Clean blocks can go to the Recology transfer station at 501 Tunnel Ave.','styrofoam foam polystyrene'],
  ['diaper','Diapers and pet waste','landfill','Bag them and put them in black.','diaper dog poop litter'],
+ ['utensils','Plastic forks and straws','landfill','Plain plastic utensils and straws are too small to sort. Black.','fork spoon knife straw cutlery'],
+ ['gloves','Rubber gloves','landfill','Disposable gloves go in black.','glove latex nitrile'],
+ ['butts','Cigarette butts','landfill','Put them out fully, then black.','cigarette smoke'],
  ['ceramic','Broken mugs and ceramics','landfill','Ceramics and window glass are not bottle glass. Black.','mug plate dish mirror'],
  ['battery','Batteries','special','Put them in a clear, sealed plastic bag on top of the black bin on pickup day. Tape the contacts on lithium batteries.','aa aaa lithium battery'],
  ['ewaste','Phones and electronics','special','Never in a bin. Use a retail take-back or a Recology e-waste drop-off.','phone laptop cable charger'],
  ['paint','Paint and chemicals','special','Household hazardous waste. Take it to Recology\'s hazardous waste facility.','paint cleaner chemical'],
  ['bulb','Light bulbs','special','CFLs and tubes contain mercury. Drop them off with hazardous waste.','bulb cfl fluorescent'],
  ['oil','Cooking oil','special','Do not pour it down the drain. Call SF Greasecycle for drop-off.','grease fryer oil'],
+ ['sharps','Needles and sharps','special','Never in a bin. Use a sharps container and a pharmacy or hazardous waste drop-off.','needle syringe lancet sharps'],
  ['meds','Old medicine','special','Use a pharmacy take-back kiosk.','pills medication drugs'],
  ['clothes','Clothes and textiles','special','Donate good ones. Worn textiles go in a clear bag in blue.','shirt shoes fabric'],
  ['couch','Couch or mattress','special','Book a bulky item pickup with Recology.','mattress sofa furniture'],
@@ -723,13 +733,19 @@ async function b44Sync(){
   B44.busy=false;render();
 }
 async function b44AI(dataUrl,items){
-  const file=await toFile(dataUrl,'item.jpg');
+  // a 640px photo uploads and reads faster than the 1024px one shown on screen
+  const file=await toFile(await shrink(dataUrl,640),'item.jpg');
   const up=await B44.c.integrations.Core.UploadFile({file});
   // InvokeLLM runs in the identify-item backend function (Base44 blocks it in the browser)
   const res=await B44.c.functions.invoke('identify-item',{file_url:up.file_url,items});
   const o=res&&res.data!==undefined?res.data:res;
   return o&&o.item_id;
 }
+// remember AI answers per photo so the same photo is instant the second time
+const AIKEY='binsomnia-ai-cache';
+function photoKey(d){let h=2166136261;for(let i=0;i<d.length;i+=7)h=Math.imul(h^d.charCodeAt(i),16777619);return (h>>>0).toString(36)+'.'+d.length}
+function aiCache(){try{return JSON.parse(localStorage.getItem(AIKEY)||'{}')}catch(e){return {}}}
+function aiCacheSet(k,v){const c=aiCache();c[k]=v;const ks=Object.keys(c);while(ks.length>40)delete c[ks.shift()];try{localStorage.setItem(AIKEY,JSON.stringify(c))}catch(e){}}
 function aiFn(){return typeof window.binsomniaAI==='function'?window.binsomniaAI:(B44.c&&B44.st==='on'?b44AI:null)}
 const syncSoon=()=>{if(B44.c)setTimeout(b44Sync,50)};
 
@@ -783,10 +799,12 @@ function act(a,v){
       copy(txt,'Pickup request copied');return}
     case 'ai':{
       const fn=aiFn();if(!fn||!photo||AIBUSY)return;
+      const hk=photoKey(photo),hit=aiCache()[hk];
+      if(hit&&ITEM[hit]){S.item=hit;S.guess=null;save();render();flash('Looks like: '+ITEM[hit].name);return}
       AIBUSY=true;render();flash('Looking at your photo...');
       Promise.resolve(fn(photo,ITEMS.map(i=>({id:i[0],name:i[1]})))).then(r=>{
         const id=r&&(ITEM[r]?r:(ITEMS.find(i=>i[1].toLowerCase()===String(r).toLowerCase())||[])[0]);
-        AIBUSY=false;
+        AIBUSY=false;if(id)aiCacheSet(hk,id);
         if(id){S.item=id;S.guess=null;save();render();flash('Looks like: '+ITEM[id].name)}else{render();flash('Not sure. Tap it in the list.')}
       }).catch(e=>{AIBUSY=false;render();flash('AI unavailable. Tap it in the list.');console.warn(e)});return}
     case 'csvdon':download('food-donations.csv','date,pounds,food_type,recipient\n'+S.donations.map(d=>[d.t,d.lb,d.food,d.org].map(csvCell).join(',')).join('\n'),'text/csv');return;
@@ -840,6 +858,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='b44id
 render();
 // auto-connect: ?b44=APP_ID (or ?app_id=) or a saved app ID
 (()=>{const u=new URLSearchParams(location.search);if(u.get('local')==='1')return;const id=(u.get('b44')||u.get('app_id')||S.b44||B44_APP_ID||'').trim();if(id)b44Connect(id)})();
+// offline + install support (https or localhost only)
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e)));
 </script>
 </body>
 </html>
