@@ -462,6 +462,7 @@ function vDoctor(){
   const m=!seen.length?'ok':score>=90?'happy':score>=60?'ok':'sleepy';
   return head+pick+`
   <label class="drop">${docPhoto?`<img class="photo" src="${docPhoto}" alt="Bin photo">`:ico('camera')+'<b class="f">Photo of the bin (for your log)</b>'}<input type="file" id="docphoto" accept="image/*"></label>
+  ${docPhoto&&auditFn()?`<button class="btn" data-a="audit:1" ${AUDITBUSY?'disabled':''} style="margin-top:10px">${ico('sparkle','ico sm')}${AUDITBUSY?'Binnie is looking in the bin...':'AI Bin Audit: find everything in this bin'}</button>`:''}
   <div class="card">
     <h3>What's inside the ${BINS[S.docBin].name.toLowerCase()} bin?</h3>
     <div class="chips" style="margin-top:12px">${cands.map(id=>`<button class="chip ${seen.includes(id)?'on':''}" data-a="see:${id}">${seen.includes(id)?ico('check','ico sm').replace('class="ico sm"','class="ico sm" style="width:16px;height:16px"'):''}${esc(ITEM[id].name)}</button>`).join('')}</div>
@@ -763,6 +764,16 @@ const AIKEY='binsomnia-ai-cache';
 function photoKey(d){let h=2166136261;for(let i=0;i<d.length;i+=7)h=Math.imul(h^d.charCodeAt(i),16777619);return (h>>>0).toString(36)+'.'+d.length}
 function aiCache(){try{return JSON.parse(localStorage.getItem(AIKEY)||'{}')}catch(e){return {}}}
 function aiCacheSet(k,v){const c=aiCache();c[k]=v;const ks=Object.keys(c);while(ks.length>40)delete c[ks.shift()];try{localStorage.setItem(AIKEY,JSON.stringify(c))}catch(e){}}
+// AI Bin Audit: one photo of an open bin -> every item inside (audit-bin backend function)
+let AUDITBUSY=false;
+async function b44Audit(dataUrl,bin,items){
+  const file=await toFile(await shrink(dataUrl,896),'bin.jpg');
+  const up=await B44.c.integrations.Core.UploadFile({file});
+  const res=await B44.c.functions.invoke('audit-bin',{file_url:up.file_url,bin,items});
+  const o=res&&res.data!==undefined?res.data:res;
+  return (o&&o.item_ids)||[];
+}
+function auditFn(){return typeof window.binsomniaAudit==='function'?window.binsomniaAudit:(B44.c&&B44.st==='on'?b44Audit:null)}
 function aiFn(){return typeof window.binsomniaAI==='function'?window.binsomniaAI:(B44.c&&B44.st==='on'?b44AI:null)}
 const syncSoon=()=>{if(B44.c)setTimeout(b44Sync,50)};
 
@@ -780,6 +791,17 @@ function act(a,v){
     case 'pick':S.item=v;S.guess=null;window.scrollTo(0,0);break;
     case 'guess':{if(!S.item||S.guess!==null)return;const ok=v===ITEM[S.item].bin;S.guess=v;S.sorts++;if(ok)S.right++;bump();flash(ok?'Right bin!':'Close one. Read the tip.');break}
     case 'back':S.item=null;S.guess=null;photo=null;try{speechSynthesis.cancel()}catch(e){}break;
+    case 'audit':{
+      const fn=auditFn();if(!fn||!docPhoto||!S.docBin||AUDITBUSY)return;
+      const hk='bin:'+S.docBin+':'+photoKey(docPhoto),hit=aiCache()[hk];
+      const apply=ids=>{ids=(ids||[]).filter(id=>ITEM[id]);if(!ids.length){flash('Binnie could not spot known items. Tap them below.');return}
+        S.docSeen=ids;const bad=ids.filter(id=>ITEM[id].bin!==S.docBin).length;save();render();
+        flash(bad?`Found ${ids.length} items, ${bad} in the wrong bin`:`Found ${ids.length} items, all in the right bin!`)};
+      if(hit){apply(hit.split(','));return}
+      AUDITBUSY=true;render();flash('Binnie is looking in the bin...');
+      Promise.resolve(fn(docPhoto,S.docBin,ITEMS.map(i=>({id:i[0],name:i[1]})))).then(ids=>{
+        AUDITBUSY=false;if(ids&&ids.length)aiCacheSet(hk,ids.join(','));apply(ids)
+      }).catch(e=>{AUDITBUSY=false;render();flash('AI unavailable. Tap the items below.');console.warn(e)});return}
     case 'say':{if(!S.item)return;const it=ITEM[S.item];sayIt(`${it.name}. ${BINS[it.bin].full}. ${it.how}`);return}
     case 'tag':{const ids=S.docSeen.filter(id=>ITEM[id].bin!==S.docBin);if(!ids.length)return;feedbackTag(S.docBin,ids);return}
     case 'docbin':S.docBin=v;S.docSeen=[];break;
