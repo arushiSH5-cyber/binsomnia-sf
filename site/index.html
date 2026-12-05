@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#F3EBFF" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Binsomnia" />
+<title>Binsomnia SF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#3D3553;--ink2:#7A7190;--cream:#FFF9F3;
+  --blue:#7DB8F0;--blueD:#4F8FD1;--green:#8FD39A;--greenD:#5AAE67;--black:#A9A2B8;--blackD:#6E6683;--gold:#FFD27A;--goldD:#E4A93D;
+  --pink:#FFC6D6;--pinkD:#EE90AB;--lilac:#D9CCFA;--lilacD:#A78BEA;--peach:#FFD5BE;--mint:#C8F0DE;
+  --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+html,body{margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;font-size:16px;color:var(--ink);min-height:100vh;min-height:100dvh;
+  padding-bottom:calc(112px + var(--sb));overflow-x:hidden;background:#F6EEFA}
+
+/* ---- one merged, fixed pastel mesh (no more separated corners) ---- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(75% 55% at 8% 4%,rgba(255,198,214,.95) 0,rgba(255,198,214,0) 72%),
+    radial-gradient(70% 55% at 96% 18%,rgba(217,204,250,.95) 0,rgba(217,204,250,0) 72%),
+    radial-gradient(60% 45% at 50% 48%,rgba(255,238,246,.85) 0,rgba(255,238,246,0) 75%),
+    radial-gradient(75% 55% at 92% 92%,rgba(255,213,190,.95) 0,rgba(255,213,190,0) 72%),
+    radial-gradient(75% 55% at 4% 88%,rgba(200,240,222,.95) 0,rgba(200,240,222,0) 72%),
+    linear-gradient(165deg,#FFE4EE 0%,#F1E8FF 34%,#FFF0E8 66%,#E2F6EC 100%);
+  background-size:130% 130%;animation:drift 26s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .4 0 0 0 .8 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes drift{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.doodles{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.doodles path,.doodles circle{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4}
+.doodles .tw{animation:tw 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.doodles .tw2{animation-delay:-1.7s}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:.8;transform:scale(1.1)}}
+
+.orb{position:fixed;border-radius:50%;z-index:0;pointer-events:none;animation:float 10s ease-in-out infinite}
+.o1{width:150px;height:150px;top:-40px;right:-40px;background:radial-gradient(circle at 32% 28%,#fff,#FFC6D6 45%,#EE90AB)}
+.o2{width:100px;height:100px;top:52%;left:-36px;background:radial-gradient(circle at 32% 28%,#fff,#D9CCFA 45%,#A78BEA);animation-delay:-4s}
+.o3{width:70px;height:70px;bottom:130px;right:-14px;background:radial-gradient(circle at 32% 28%,#fff,#C8F0DE 45%,#5AAE67);animation-delay:-7s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(16px + var(--st)) 16px 18px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3,.f{font-family:'Baloo 2',sans-serif;font-weight:700;margin:0;letter-spacing:.2px}
+h1{font-size:38px;line-height:1}h2{font-size:26px;line-height:1.15}h3{font-size:19px;line-height:1.2}
+h2.t{display:inline-block;position:relative;padding-bottom:8px;align-self:flex-start}
+h2.t::after{content:"";position:absolute;left:0;right:-6px;bottom:0;height:9px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='9' viewBox='0 0 40 9'><path d='M1 5 Q6 0 11 5 T21 5 T31 5 T41 5' fill='none' stroke='%23EE90AB' stroke-width='2.6' stroke-linecap='round'/></svg>") repeat-x left center/40px 9px}
+.muted{color:var(--ink2);font-size:14px;font-weight:700;line-height:1.4}
+.card{position:relative;border-radius:28px;padding:18px;background:linear-gradient(165deg,#fff 0%,#FFFDFB 60%,#F7F1FF 100%);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -6px 0 rgba(167,139,234,.12),0 8px 0 rgba(122,105,160,.18),0 20px 28px -14px rgba(61,53,83,.35)}
+.t-pink{background:linear-gradient(165deg,#FFF0F4,#FFC6D6)}
+.t-lilac{background:linear-gradient(165deg,#F5F0FF,#D9CCFA)}
+.t-mint{background:linear-gradient(165deg,#F0FFF7,#C8F0DE)}
+.t-peach{background:linear-gradient(165deg,#FFF5EE,#FFD5BE)}
+.t-sky{background:linear-gradient(165deg,#F0F7FF,#C9E2FB)}
+.t-gold{background:linear-gradient(165deg,#FFFAEB,#FFE3A3)}
+.sticker{position:absolute;top:-12px;right:16px;background:#fff;border-radius:999px;padding:5px 12px;font:700 13px 'Baloo 2',sans-serif;box-shadow:0 4px 0 var(--lilac),0 8px 12px -6px rgba(61,53,83,.4);transform:rotate(4deg);z-index:2}
+.sticker.l{right:auto;left:16px;transform:rotate(-4deg)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:22px;padding:15px 16px;cursor:pointer;
+  font:700 18px 'Baloo 2',sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff,#FFD9E4);
+  box-shadow:inset 0 2px 0 #fff,0 7px 0 var(--pinkD),0 14px 18px -8px rgba(61,53,83,.45);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fff,0 2px 0 var(--pinkD),0 4px 8px -6px rgba(61,53,83,.4)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.lilac{background:linear-gradient(180deg,#fff,#E5DBFF);box-shadow:inset 0 2px 0 #fff,0 7px 0 var(--lilacD),0 14px 18px -8px rgba(61,53,83,.45)}
+.btn.mint{background:linear-gradient(180deg,#fff,#D3F5E3);box-shadow:inset 0 2px 0 #fff,0 7px 0 var(--greenD),0 14px 18px -8px rgba(61,53,83,.45)}
+.btn.sky{background:linear-gradient(180deg,#fff,#D6E9FD);box-shadow:inset 0 2px 0 #fff,0 7px 0 var(--blueD),0 14px 18px -8px rgba(61,53,83,.45)}
+.btn.sm{font-size:15px;padding:11px 12px;border-radius:16px;min-height:46px}
+.chip{border:0;cursor:pointer;border-radius:999px;padding:9px 14px;min-height:40px;font:700 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#fff;
+  box-shadow:inset 0 2px 0 #fff,0 4px 0 #E4DAF3,0 8px 10px -6px rgba(61,53,83,.3);display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:linear-gradient(180deg,#fff,var(--lilac));box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--lilacD)}
+.chip:active{transform:translateY(3px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days .chip{padding:9px 0;justify-content:center;font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center;padding:14px 8px}
+.stat .num{font:700 30px 'Baloo 2',sans-serif;line-height:1.1}
+.g3 .stat .num{font-size:25px}
+.g3 .stat{padding:12px 4px}
+.field{width:100%;min-width:0;border:0;border-radius:16px;padding:13px 14px;font:700 16px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#fff;box-shadow:inset 0 3px 6px rgba(61,53,83,.12)}
+.field:focus{outline:3px solid var(--lilac)}
+select.field{appearance:none;-webkit-appearance:none;padding-right:36px;
+  background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='10'><path d='M2 2 L7 7 L12 2' fill='none' stroke='%233D3553' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 14px center}
+.ico{width:40px;height:40px;flex-shrink:0;stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:24px;height:24px}
+.tile{border:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:24px;color:var(--ink);font:inherit;min-width:0;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 7px 0 rgba(122,105,160,.22),0 16px 20px -10px rgba(61,53,83,.35);transition:transform .1s}
+.tile:active{transform:translateY(5px)}
+.tile b{font:700 18px 'Baloo 2',sans-serif;line-height:1.15}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:0;text-align:left;cursor:pointer;background:#fff;border-radius:20px;padding:12px 14px;font:inherit;color:var(--ink);
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 rgba(122,105,160,.16),0 10px 14px -10px rgba(61,53,83,.35)}
+.row:active{transform:translateY(3px)}
+.row>span{min-width:0}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.binpill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font:700 14px 'Baloo 2',sans-serif;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.15);white-space:nowrap}
+.binpill .ico{stroke:#fff}
+.b-recycle{background:linear-gradient(180deg,var(--blue),var(--blueD))}
+.b-compost{background:linear-gradient(180deg,var(--green),var(--greenD))}
+.b-landfill{background:linear-gradient(180deg,var(--black),var(--blackD))}
+.b-special{background:linear-gradient(180deg,var(--gold),var(--goldD))}
+.bigbin{border:0;cursor:pointer;border-radius:22px;padding:16px 8px;min-height:104px;color:#fff;font:700 16px 'Baloo 2',sans-serif;line-height:1.15;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 7px 0 rgba(61,53,83,.25),0 14px 18px -8px rgba(61,53,83,.45);text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.bigbin:active{transform:translateY(5px)}
+.bigbin.sel{outline:4px solid #fff;outline-offset:-4px;transform:translateY(-3px) scale(1.03)}
+.bigbin .ico{stroke:#fff}
+.photo{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:20px;border:4px solid #fff;box-shadow:0 6px 0 rgba(122,105,160,.2)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px;border-radius:22px;border:3px dashed var(--lilacD);background:rgba(255,255,255,.75);cursor:pointer}
+.drop input{display:none}
+.bar{height:16px;border-radius:99px;background:#EFE9F7;overflow:hidden;box-shadow:inset 0 2px 4px rgba(61,53,83,.15)}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--lilacD),var(--blue));transition:width .6s cubic-bezier(.34,1.56,.64,1)}
+.bar.live>i{transition:width .2s linear}
+.binnie{width:120px;height:130px;flex-shrink:0;filter:drop-shadow(0 10px 10px rgba(61,53,83,.25));animation:float 4s ease-in-out infinite}
+.nav{position:fixed;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);z-index:5;width:calc(100% - 20px);max-width:460px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;border-radius:28px;
+  background:linear-gradient(180deg,#fff,#F7F1FF);box-shadow:inset 0 2px 0 #fff,0 7px 0 #E4DAF3,0 18px 26px -12px rgba(61,53,83,.4)}
+.tab{border:0;background:none;cursor:pointer;border-radius:20px;padding:7px 0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 12px 'Baloo 2',sans-serif;color:var(--ink2);min-width:0}
+.tab svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--ink);background:linear-gradient(180deg,#fff,var(--pink));box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--pinkD)}
+#toast{position:fixed;top:calc(14px + var(--st));left:50%;transform:translateX(-50%);z-index:20;padding:10px 18px;border-radius:22px;color:#fff;font:700 15px 'Baloo 2',sans-serif;
+  max-width:calc(100vw - 32px);width:max-content;text-align:center;line-height:1.25;
+  background:linear-gradient(180deg,#B9A2F2,#8A6BDB);box-shadow:0 8px 16px -8px rgba(61,53,83,.6);animation:pop .3s cubic-bezier(.34,1.56,.64,1)}
+#toast:empty{display:none}
+@keyframes pop{from{transform:translate(-50%,-20px);opacity:0}}
+.score{font:700 56px 'Baloo 2',sans-serif;line-height:1}
+.fix{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:2px dashed #EEE6FA}
+.fix:last-child{border-bottom:0}
+.fix>div{min-width:0}
+.empty{padding:16px;text-align:center;color:var(--ink2);font-size:14px}
+.box{width:24px;height:24px;border-radius:8px;box-shadow:inset 0 2px 4px rgba(61,53,83,.2);flex-shrink:0;background:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font:700 12px 'Plus Jakarta Sans',sans-serif;background:#fff;box-shadow:0 3px 0 #E4DAF3}
+.pill i{width:8px;height:8px;border-radius:50%;background:#A9A2B8}
+.pill.on i{background:#5AAE67}.pill.err i{background:#EE90AB}
+.hdr{display:flex;align-items:center;gap:10px}
+.hdr>div{flex:1;min-width:0}
+.big-item{font:800 30px 'Baloo 2',sans-serif;line-height:1.1;margin:8px 0 2px}
+@media (max-width:400px){
+  .binnie{width:104px;height:113px}
+  h1{font-size:35px}
+  .tile{padding:14px}.tile b{font-size:17px}
+  .card{padding:16px}
+  .tab{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#print{display:none}
+@media print{
+  body{background:#fff;padding:0}.bg,.doodles,.orb,.wrap,.nav,#toast{display:none!important}
+  #print{display:block;font-family:'Baloo 2',sans-serif;color:#222;padding:20px}
+  #print h1{font-size:34px;text-align:center;margin-bottom:6px}
+  #print .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  #print .col{border-radius:18px;padding:14px;border:4px solid}
+  #print .col h2{font-size:24px;margin-bottom:8px}
+  #print li{font-size:17px;margin:4px 0}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<svg class="doodles" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M22 150 Q34 138 46 150 T70 150 T94 150" stroke="#EE90AB" opacity=".45"/>
+  <path class="tw" d="M340 118 L344 130 L356 134 L344 138 L340 150 L336 138 L324 134 L336 130 Z" stroke="#A78BEA"/>
+  <path class="tw tw2" d="M48 420 L51 429 L60 432 L51 435 L48 444 L45 435 L36 432 L45 429 Z" stroke="#E4A93D"/>
+  <circle cx="362" cy="300" r="7" stroke="#7DB8F0" opacity=".55"/>
+  <circle cx="30" cy="250" r="4" stroke="#A78BEA" opacity=".5"/>
+  <path d="M352 470 C362 460 376 470 368 480 C360 490 346 480 356 470" stroke="#5AAE67" opacity=".45"/>
+  <path d="M18 610 L28 600 M18 600 L28 610" stroke="#EE90AB" opacity=".5"/>
+  <path d="M360 640 Q372 628 384 640" stroke="#A78BEA" opacity=".45"/>
+  <path d="M30 720 C30 704 42 698 54 698 C54 710 46 720 30 720 Z M30 720 L44 706" stroke="#5AAE67" opacity=".45"/>
+  <path class="tw" d="M330 760 L333 768 L341 771 L333 774 L330 782 L327 774 L319 771 L327 768 Z" stroke="#EE90AB"/>
+  <path d="M190 34 Q200 24 210 34 T230 34" stroke="#A78BEA" opacity=".35"/>
+  <path d="M300 220 L306 214 M300 214 L306 220" stroke="#E4A93D" opacity=".55"/>
+  <circle cx="60" cy="540" r="10" stroke="#FFC6D6" opacity=".7"/>
+</svg>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="wrap" id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print"></div>
+<script>
+/* ============ Binsomnia SF ============
+   Built-in San Francisco three-bin rules (Recology / SF Environment).
+   Data stays on this device (localStorage). Optional: connect a Base44 app
+   (Tools > Connect Base44, or open with ?b44=YOUR_APP_ID) to sync BinCheck,
+   Donation, TrainingResult, Settings and to identify photos with InvokeLLM. */
+const KEY='binsomnia-sf-v4';
+const B44_APP_ID='6b1493b8c928efa17899f924'; // Binsomnia SF Base44 app (entities: BinCheck, Donation, TrainingResult, Settings)
+
+/* ---------- doodle icons ---------- */
+const P={
+  home:'M8 22 L24 9 L40 22 V39 H8 Z M19 39 V28 H29 V39',
+  scan:'M8 16 V9 H16 M32 9 H40 V16 M40 32 V39 H32 M16 39 H8 V32 M14 24 H34',
+  doctor:'M24 10 V38 M10 24 H38 M14 10 H34 A4 4 0 0 1 38 14 V34 A4 4 0 0 1 34 38 H14 A4 4 0 0 1 10 34 V14 A4 4 0 0 1 14 10 Z',
+  heart:'M24 39 C10 29 7 20 13 14 C18 9 24 13 24 18 C24 13 30 9 35 14 C41 20 38 29 24 39 Z',
+  tools:'M30 8 A8 8 0 0 0 22 19 L9 32 A3.5 3.5 0 0 0 16 39 L29 26 A8 8 0 0 0 40 18 L34 22 L28 20 L26 14 Z',
+  recycle:'M24 8 L36 28 H28 M24 8 L12 28 H20 M12 28 L22 40 M36 28 L26 40',
+  leaf:'M10 38 C10 18 24 10 40 10 C40 26 30 38 10 38 Z M10 38 L28 20',
+  bin:'M10 14 H38 M18 14 V9 H30 V14 M14 14 L17 40 H31 L34 14 M21 20 V34 M27 20 V34',
+  bolt:'M28 6 L14 27 H23 L19 42 L34 20 H25 Z',
+  camera:'M8 16 H16 L19 11 H29 L32 16 H40 V37 H8 Z M24 33 A7 7 0 1 0 24 19 A7 7 0 1 0 24 33 Z',
+  search:'M21 31 A10 10 0 1 0 21 11 A10 10 0 1 0 21 31 Z M28 28 L39 39',
+  moon:'M32 8 A16 16 0 1 0 40 32 A12 12 0 1 1 32 8 Z',
+  printer:'M14 18 V8 H34 V18 M10 18 H38 V32 H34 M14 32 H10 V18 M14 27 H34 V40 H14 Z',
+  pin:'M24 41 C24 41 11 28 11 19 A13 13 0 0 1 37 19 C37 28 24 41 24 41 Z M24 15 A4 4 0 1 0 24 23 A4 4 0 1 0 24 15 Z',
+  box:'M8 16 L24 8 L40 16 V34 L24 42 L8 34 Z M8 16 L24 24 L40 16 M24 24 V42',
+  check:'M11 25 L20 34 L37 14',
+  x:'M14 14 L34 34 M34 14 L14 34',
+  arrow:'M10 24 H36 M27 15 L37 24 L27 33',
+  sparkle:'M24 6 L27.5 20.5 L42 24 L27.5 27.5 L24 42 L20.5 27.5 L6 24 L20.5 20.5 Z',
+  cal:'M9 13 H39 V39 H9 Z M9 21 H39 M17 8 V16 M31 8 V16',
+  download:'M24 8 V30 M15 21 L24 30 L33 21 M10 38 H38',
+  grad:'M4 18 L24 9 L44 18 L24 27 Z M12 22 V31 C12 36 36 36 36 31 V22 M44 18 V28',
+  chat:'M8 10 H40 V32 H22 L13 39 V32 H8 Z M15 19 H33 M15 25 H27',
+  report:'M12 6 H30 L38 14 V42 H12 Z M30 6 V14 H38 M18 34 V28 M24 34 V22 M30 34 V26',
+  timer:'M24 42 A15 15 0 1 0 24 12 A15 15 0 1 0 24 42 Z M24 18 V27 L30 31 M19 6 H29 M24 6 V12',
+  list:'M19 13 H40 M19 24 H40 M19 35 H40 M7 13 L10 16 L14 10 M7 24 L10 27 L14 21 M7 35 L10 38 L14 32',
+  cloud:'M14 37 A8 8 0 0 1 12 21 A11 11 0 0 1 33 17 A9.5 9.5 0 0 1 35 37 Z M24 24 V33 M20 28 L24 24 L28 28',
+  star:'M24 7 L29 18 L41 19 L32 27 L35 39 L24 33 L13 39 L16 27 L7 19 L19 18 Z',
+  bulb:'M18 32 C12 28 11 22 13 17 C15 11 21 8 26 9 C33 10 37 16 36 22 C35 27 32 29 30 32 Z M19 37 H29 M21 42 H27'
+};
+const ico=(n,c='ico')=>`<svg class="${c}" viewBox="0 0 48 48" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+/* ---------- mascot: Binnie (sleepy until bins are sorted) ---------- */
+let binnieUid=0;
+function binnie(mood){
+  const gid='bg'+mood+(++binnieUid);
+  const eyes = mood==='happy'
+    ? '<path d="M41 66 Q47 59 53 66" /><path d="M67 66 Q73 59 79 66" />'
+    : mood==='ok'
+    ? '<circle cx="47" cy="65" r="4.5" fill="#3D3553" stroke="none"/><circle cx="73" cy="65" r="4.5" fill="#3D3553" stroke="none"/><circle cx="48.5" cy="63.5" r="1.4" fill="#fff" stroke="none"/><circle cx="74.5" cy="63.5" r="1.4" fill="#fff" stroke="none"/>'
+    : '<path d="M41 64 Q47 70 53 64" /><path d="M67 64 Q73 70 79 64" />';
+  const mouth = mood==='happy' ? '<path d="M50 78 Q60 90 70 78 Z" fill="#EE90AB"/>'
+    : mood==='ok' ? '<path d="M53 80 Q60 85 67 80" />' : '<ellipse cx="60" cy="82" rx="4" ry="5" fill="#EE90AB"/>';
+  const zz = mood==='sleepy' ? '<text x="88" y="26" font-size="18" fill="#A78BEA" stroke="none">z</text><text x="100" y="14" font-size="13" fill="#A78BEA" stroke="none">z</text>' :
+    mood==='happy' ? '<path d="M96 18 L99 26 L107 29 L99 32 L96 40 L93 32 L85 29 L93 26 Z" fill="#FFD27A" stroke="#3D3553" stroke-width="2"/>' : '';
+  return `<svg class="binnie" viewBox="0 0 120 130" role="img" aria-label="Binnie the bin">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5DBFF"/><stop offset="1" stop-color="#A78BEA"/></linearGradient></defs>
+    <g stroke="#3D3553" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 42 L32 118 Q33 123 38 123 H82 Q87 123 88 118 L96 42 Z" fill="url(#${gid})"/>
+      <path d="M36 100 V112 M60 100 V114 M84 100 V112" opacity=".35"/>
+      <rect x="15" y="29" width="90" height="15" rx="7.5" fill="#FFC6D6"/>
+      <path d="M48 29 Q60 15 72 29" fill="#fff"/>
+      ${eyes}
+      <ellipse cx="38" cy="76" rx="6" ry="3.5" fill="#FFC6D6" stroke="none"/><ellipse cx="82" cy="76" rx="6" ry="3.5" fill="#FFC6D6" stroke="none"/>
+      ${mouth}${zz}
+    </g></svg>`;
+}
+
+/* ---------- SF rules (hard-coded) ---------- */
+const BINS={
+  recycle:{name:'Blue',full:'Blue: recycle',cls:'b-recycle',ic:'recycle',c:'#4F8FD1'},
+  compost:{name:'Green',full:'Green: compost',cls:'b-compost',ic:'leaf',c:'#5AAE67'},
+  landfill:{name:'Black',full:'Black: landfill',cls:'b-landfill',ic:'bin',c:'#6E6683'},
+  special:{name:'Special',full:'Special handling',cls:'b-special',ic:'bolt',c:'#E4A93D'},
+};
+// [id, name, bin, how-to, search words]
+const ITEMS=[
+ ['banana','Banana peel','compost','All food scraps go in green, peels included.','fruit food scraps'],
+ ['coffee','Coffee grounds and filters','compost','Grounds and paper filters go in green.','tea grounds filter'],
+ ['meat','Meat, bones, and shells','compost','SF composts meat, bones, and crab or oyster shells. Green bin.','chicken fish bone shell'],
+ ['pizza','Greasy pizza box','compost','Food-soiled paper and cardboard go in green.','cardboard grease box'],
+ ['napkin','Napkins and paper towels','compost','Used paper napkins and towels go in green.','tissue paper towel'],
+ ['plant','Yard trimmings and flowers','compost','Leaves, plants, and flowers go in green.','leaves garden flowers'],
+ ['eggs','Eggshells','compost','Eggshells go in green.','egg'],
+ ['box','Clean cardboard','recycle','Flatten it. Clean, dry cardboard goes in blue.','amazon shipping box'],
+ ['paper','Mail and clean paper','recycle','Envelopes with windows are fine. Blue bin.','mail envelope magazine junk'],
+ ['shred','Shredded paper','recycle','Put it in a sealed paper bag labeled "Shredded Paper", then blue.','shredded'],
+ ['glass','Glass bottles and jars','recycle','Bottles and jars only, metal caps too. Empty, then blue.','wine beer jar'],
+ ['can','Cans and foil','recycle','Empty metal cans and clean foil go in blue.','aluminum tin soda'],
+ ['plastic','Hard plastic containers','recycle','Tubs, clamshells, and bottles: empty, then blue.','bottle tub clamshell'],
+ ['lid','Coffee cup lid','recycle','Plastic lids go in blue.','lid'],
+ ['carton','Milk and juice cartons','recycle','Empty cartons go in blue.','milk juice carton'],
+ ['bags','Plastic bags','special','Do not put plastic bags in the blue bin. They jam the sorting machines. Use grocery-store take-back or reuse them.','bag film grocery'],
+ ['chips','Chip bags and candy wrappers','landfill','Foil-lined snack bags go in black.','chips candy wrapper mylar'],
+ ['foam','Styrofoam','landfill','Food-soiled foam goes in black. Clean blocks can go to the Recology transfer station at 501 Tunnel Ave.','styrofoam foam polystyrene'],
+ ['diaper','Diapers and pet waste','landfill','Bag them and put them in black.','diaper dog poop litter'],
+ ['ceramic','Broken mugs and ceramics','landfill','Ceramics and window glass are not bottle glass. Black.','mug plate dish mirror'],
+ ['battery','Batteries','special','Put them in a clear, sealed plastic bag on top of the black bin on pickup day. Tape the contacts on lithium batteries.','aa aaa lithium battery'],
+ ['ewaste','Phones and electronics','special','Never in a bin. Use a retail take-back or a Recology e-waste drop-off.','phone laptop cable charger'],
+ ['paint','Paint and chemicals','special','Household hazardous waste. Take it to Recology\'s hazardous waste facility.','paint cleaner chemical'],
+ ['bulb','Light bulbs','special','CFLs and tubes contain mercury. Drop them off with hazardous waste.','bulb cfl fluorescent'],
+ ['oil','Cooking oil','special','Do not pour it down the drain. Call SF Greasecycle for drop-off.','grease fryer oil'],
+ ['meds','Old medicine','special','Use a pharmacy take-back kiosk.','pills medication drugs'],
+ ['clothes','Clothes and textiles','special','Donate good ones. Worn textiles go in a clear bag in blue.','shirt shoes fabric'],
+ ['couch','Couch or mattress','special','Book a bulky item pickup with Recology.','mattress sofa furniture'],
+];
+const ITEM=Object.fromEntries(ITEMS.map(i=>[i[0],{id:i[0],name:i[1],bin:i[2],how:i[3],kw:i[4]}]));
+const ITEM_BY_NAME=Object.fromEntries(ITEMS.map(i=>[i[1],i[0]]));
+
+// What staff typically find in the wrong bin (Bin Doctor)
+const DOCTOR={
+  recycle:['bags','chips','pizza','napkin','foam','ceramic','battery','diaper','banana','coffee'],
+  compost:['plastic','bags','glass','can','chips','foam','diaper','battery','lid'],
+  landfill:['banana','coffee','meat','box','paper','glass','can','plastic','battery','ewaste','paint','bulb'],
+};
+
+const PARTNERS=[
+  {n:'SF-Marin Food Bank',t:'Packaged and shelf-stable food, produce',h:'Drop-off or scheduled pickup'},
+  {n:'Food Runners',t:'Prepared food from restaurants and events',h:'Volunteer pickup'},
+  {n:'Replate',t:'Surplus meals from food businesses',h:'Business pickup'},
+  {n:'Copia',t:'Surplus from caterers, offices, restaurants',h:'Business pickup'},
+];
+const FOODS=['Prepared meals','Produce','Bakery','Dairy','Packaged goods'];
+const SAFE=['Kept at a safe temperature the whole time','Covered, labeled with the date','Never served or plated to a guest','Kept separate from trash and compost'];
+const CHECK=['Recyclables loose in blue, no plastic bags','Food scraps and soiled paper in green','Batteries in a clear sealed bag on top of black','Lids closed, bins out at the curb'];
+const TIPS=[
+  'Batteries go in a clear sealed bag on TOP of the black bin, not in it.',
+  'Paper bags are fine in blue. Plastic bags are not.',
+  'Greasy pizza box? Green bin. SF composts food-soiled paper.',
+  'Bones and shells are compostable in SF.',
+  'Shredded paper goes in a sealed paper bag marked "Shredded Paper".',
+  'Keep recyclables loose. Never bag them in plastic.',
+];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+/* ---------- state ---------- */
+function fresh(){return {tab:'home',sorts:0,right:0,streak:0,last:'',quiz:true,q:'',filter:'all',item:null,guess:null,
+  docBin:null,docSeen:[],docLog:[],site:'',donations:[],org:PARTNERS[0].n,food:FOODS[0],safe:[false,false,false,false],
+  pickDay:2,signName:'Our kitchen',train:null,trainLog:[],
+  draft:{lb:'',tname:''},check:{k:'',d:[false,false,false,false]},sprintBest:0,b44:'',setDirty:false}}
+let S=load(); let photo=null, docPhoto=null, tT=null;
+const PENDING={}; // bin-check photos waiting to upload to Base44 (memory only)
+function load(){
+  const base=fresh();
+  try{
+    const s=Object.assign(base,JSON.parse(localStorage.getItem(KEY)||'{}'));
+    ['docSeen','docLog','donations','trainLog'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});
+    if(!Array.isArray(s.safe)||s.safe.length!==SAFE.length)s.safe=SAFE.map(()=>false);
+    if(!s.draft||typeof s.draft!=='object')s.draft={lb:'',tname:''};
+    if(!s.check||!Array.isArray(s.check.d))s.check={k:'',d:CHECK.map(()=>false)};
+    if(!(s.pickDay>=0&&s.pickDay<=6))s.pickDay=2;
+    if(s.item&&!ITEM[s.item]){s.item=null;s.guess=null}
+    if(s.docBin&&!DOCTOR[s.docBin])s.docBin=null;
+    s.docSeen=s.docSeen.filter(id=>ITEM[id]);
+    if(!PARTNERS.some(p=>p.n===s.org))s.org=PARTNERS[0].n;
+    if(s.train&&(!Array.isArray(s.train.qs)||s.train.qs.some(id=>!ITEM[id])))s.train=null;
+    return s;
+  }catch(e){return base}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function flash(m){const el=document.getElementById('toast');el.textContent='';void el.offsetWidth;el.textContent=m;clearTimeout(tT);tT=setTimeout(()=>{el.textContent=''},2200)}
+// local calendar date (toISOString is UTC and flips the day early in SF evenings)
+function dayKey(d=new Date()){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return dayKey(d)}
+function bump(){const t=dayKey();if(S.last===t)return;S.streak=S.last===yesterday()?S.streak+1:1;S.last=t}
+function streakNow(){return (S.last===dayKey()||S.last===yesterday())?S.streak:0}
+const lbs=()=>S.donations.reduce((a,d)=>a+(+d.lb||0),0);
+const meals=()=>Math.floor(lbs()/1.2);
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+function mood(){const acc=S.sorts?S.right/S.sorts:0;if(S.sorts===0)return'sleepy';return acc>=.75?'happy':acc>=.45?'ok':'sleepy'}
+function binNight(){
+  // the evening before pickup day (stays "Tonight" until midnight)
+  const now=new Date();const night=(S.pickDay+6)%7;const d=new Date(now);d.setHours(19,0,0,0);
+  const add=(night-now.getDay()+7)%7;d.setDate(d.getDate()+add);
+  return {date:d,days:add,label:add===0?'Tonight':add===1?'Tomorrow night':`In ${add} days`};
+}
+function checkState(){const k=dayKey(binNight().date);if(S.check.k!==k)S.check={k,d:CHECK.map(()=>false)};return S.check}
+function cleanRate(){const n=S.docLog.length;if(!n)return null;return Math.round(S.docLog.reduce((a,l)=>a+(+l.score||0),0)/n)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function filtered(){const q=S.q.trim().toLowerCase();return ITEMS.map(i=>ITEM[i[0]]).filter(i=>(S.filter==='all'||i.bin===S.filter)&&(!q||(i.name+' '+i.kw).toLowerCase().includes(q)))}
+const title=(t)=>`<h2 class="t">${t}</h2>`;
+
+/* ---------- views ---------- */
+function vHome(){
+  const m=mood(), acc=S.sorts?Math.round(S.right/S.sorts*100):0, bn=binNight(), cr=cleanRate(), ck=checkState(), ckn=ck.d.filter(Boolean).length;
+  const tip=TIPS[new Date().getDate()%TIPS.length];
+  const line = m==='happy'?'Binnie is wide awake. Your bins are sorted right!':m==='ok'?'Binnie is getting there. Sort a few more.':'Binnie can\'t sleep until the bins are sorted.';
+  return `
+  <div class="card t-lilac" style="display:flex;align-items:center;gap:10px;padding:16px 14px 12px">
+    ${B44.st==='on'?'<div class="sticker">Synced</div>':''}
+    ${binnie(m)}
+    <div style="flex:1;min-width:0"><h1>Binsomnia</h1><div class="muted" style="margin-top:6px">San Francisco edition</div>
+      <div style="margin-top:8px;font-size:15px;line-height:1.35">${line}</div></div>
+  </div>
+  <div class="g2">
+    <div class="card t-sky stat">${ico('recycle','ico sm')}<div class="num">${acc}%</div><div class="muted">sort accuracy</div></div>
+    <div class="card t-mint stat">${ico('doctor','ico sm')}<div class="num">${cr===null?'–':cr+'%'}</div><div class="muted">bin clean score</div></div>
+    <div class="card t-peach stat">${ico('heart','ico sm')}<div class="num">${meals()}</div><div class="muted">meals donated</div></div>
+    <div class="card t-pink stat">${ico('sparkle','ico sm')}<div class="num">${streakNow()}</div><div class="muted">day streak</div></div>
+  </div>
+  <button class="card t-gold" data-a="go:tools" style="border:0;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;font:inherit;color:inherit">
+    ${ico('moon')}<div style="flex:1;min-width:0"><div class="f" style="font-size:18px">Bin night: ${bn.label}</div><div class="muted">${DAYS[bn.date.getDay()]} evening. Pickup is ${DAYS[S.pickDay]}. Checklist ${ckn}/${CHECK.length}</div></div>${ico('arrow','ico sm')}
+  </button>
+  <div class="g2">
+    <button class="tile t-sky" data-a="go:scan">${ico('camera')}<b>Scan an item</b><span class="muted">Which bin? Instant answer</span></button>
+    <button class="tile t-mint" data-a="go:doctor">${ico('doctor')}<b>Bin Doctor</b><span class="muted">Check a bin for mistakes</span></button>
+    <button class="tile t-peach" data-a="go:donate">${ico('heart')}<b>Donate food</b><span class="muted">Log it, prove it</span></button>
+    <button class="tile t-pink" data-a="go:train">${ico('grad')}<b>Train the team</b><span class="muted">6-question quiz + certificate</span></button>
+  </div>
+  <button class="row" data-a="sprintgo:1">${ico('timer','ico sm')}<span style="flex:1"><b class="f" style="font-size:17px">Sort Sprint</b><br><span class="muted">30 seconds, as many as you can. Best: ${S.sprintBest}</span></span>${ico('arrow','ico sm')}</button>
+  <button class="row" data-a="go:tools">${ico('printer','ico sm')}<span style="flex:1">Bin signs, impact report, drop-offs</span>${ico('arrow','ico sm')}</button>
+  <div class="card"><div class="sticker">SF tip</div><div style="display:flex;gap:10px;align-items:center">${ico('bulb','ico sm')}<div>${esc(tip)}</div></div></div>`;
+}
+
+function vScan(){
+  const head=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">${title('Scan an item')}
+    <button class="chip ${S.quiz?'on':''}" data-a="quiz:1">${S.quiz?'Quiz mode on':'Quiz mode off'}</button></div>`;
+  if(S.item){
+    const it=ITEM[S.item], B=BINS[it.bin];
+    if(S.quiz && S.guess===null){
+      return head+`
+      <div class="card t-lilac" style="text-align:center">
+        ${photo?`<img class="photo" src="${photo}" alt="" style="margin-bottom:12px">`:''}
+        <div class="big-item">${esc(it.name)}</div><div class="muted" style="margin-top:4px">Where does it go in SF? Guess first.</div>
+      </div>
+      <div class="g2">${Object.keys(BINS).map(k=>`<button class="bigbin ${BINS[k].cls}" data-a="guess:${k}">${ico(BINS[k].ic)}${BINS[k].full}</button>`).join('')}</div>
+      <button class="chip" data-a="back:1" style="align-self:center">Back</button>`;
+    }
+    const ok=S.guess===null||S.guess===it.bin;
+    return head+`
+    <div class="card ${ok?'t-mint':'t-peach'}" style="text-align:center">
+      ${photo?`<img class="photo" src="${photo}" alt="" style="margin-bottom:12px">`:''}
+      ${S.guess!==null?`<h2>${ok?'Nailed it!':'Not quite.'}</h2>`:''}
+      <h3 style="margin-top:6px">${esc(it.name)}</h3>
+      <div style="margin:12px 0"><span class="binpill ${B.cls}" style="font-size:18px;padding:8px 16px">${ico(B.ic,'ico sm')}${B.full}</span></div>
+      <div style="font-size:16px;line-height:1.45">${esc(it.how)}</div>
+    </div>
+    <button class="btn lilac" data-a="back:1">Scan another</button>`;
+  }
+  const ai=aiFn();
+  return head+`
+  <label class="drop">${photo?`<img class="photo" src="${photo}" alt="Your photo">`:ico('camera')+'<b class="f" style="font-size:17px">Snap or upload a photo</b><span class="muted">Then tap what it is below</span>'}
+    <input type="file" id="photo" accept="image/*"></label>
+  ${photo?(ai?`<button class="btn lilac" data-a="ai:1" ${AIBUSY?'disabled':''}>${ico('sparkle','ico sm')}${AIBUSY?'Looking...':'Identify with AI'}</button>`
+    :`<button class="row" data-a="go:tools">${ico('cloud','ico sm')}<span style="flex:1" class="muted">Connect Base44 in Tools to identify photos with AI</span>${ico('arrow','ico sm')}</button>`):''}
+  <div style="position:relative">${ico('search','ico sm').replace('class="ico sm"','class="ico sm" style="position:absolute;left:12px;top:12px"')}
+    <input id="q" class="field" type="search" enterkeyhint="search" autocomplete="off" style="padding-left:44px" placeholder="Search: battery, pizza box, foam..." value="${esc(S.q)}"></div>
+  <div class="chips">${['all','recycle','compost','landfill','special'].map(f=>`<button class="chip ${S.filter===f?'on':''}" data-a="filter:${f}">${f==='all'?'All':`<span class="dot ${BINS[f].cls}"></span>${BINS[f].name}`}</button>`).join('')}</div>
+  <div id="list" style="display:flex;flex-direction:column;gap:10px">${listHTML(filtered())}</div>`;
+}
+function listHTML(list){
+  if(!list.length)return '<div class="empty">No match. Try "bottle" or "box".</div>';
+  return list.map(i=>`<button class="row" data-a="pick:${i.id}"><span class="dot ${BINS[i.bin].cls}"></span><span style="flex:1">${esc(i.name)}</span>${S.quiz?'<span class="muted">guess</span>':`<span class="binpill ${BINS[i.bin].cls}">${BINS[i.bin].name}</span>`}</button>`).join('');
+}
+
+function vDoctor(){
+  const head=`${title('Bin Doctor')}<div class="muted">Open a bin, tap what you see inside, and get a clean score and a fix list. Made for kitchens, offices, and buildings.</div>`;
+  const pick=`<div class="g3">${['recycle','compost','landfill'].map(k=>`<button class="bigbin ${BINS[k].cls} ${S.docBin===k?'sel':''}" data-a="docbin:${k}">${ico(BINS[k].ic)}${BINS[k].name}</button>`).join('')}</div>`;
+  if(!S.docBin) return head+pick+`<div class="card t-lilac" style="text-align:center;display:flex;flex-direction:column;align-items:center">${binnie('ok')}<div>Pick the bin you're checking.</div></div>`+docLogHTML();
+  const cands=[...new Set([...DOCTOR[S.docBin],...ITEMS.filter(i=>i[2]===S.docBin).slice(0,5).map(i=>i[0])])];
+  const seen=S.docSeen;
+  const wrong=seen.filter(id=>ITEM[id].bin!==S.docBin);
+  const score=seen.length?Math.round((seen.length-wrong.length)/seen.length*100):100;
+  const m=!seen.length?'ok':score>=90?'happy':score>=60?'ok':'sleepy';
+  return head+pick+`
+  <label class="drop">${docPhoto?`<img class="photo" src="${docPhoto}" alt="Bin photo">`:ico('camera')+'<b class="f">Photo of the bin (for your log)</b>'}<input type="file" id="docphoto" accept="image/*"></label>
+  <div class="card">
+    <h3>What's inside the ${BINS[S.docBin].name.toLowerCase()} bin?</h3>
+    <div class="chips" style="margin-top:12px">${cands.map(id=>`<button class="chip ${seen.includes(id)?'on':''}" data-a="see:${id}">${seen.includes(id)?ico('check','ico sm').replace('class="ico sm"','class="ico sm" style="width:16px;height:16px"'):''}${esc(ITEM[id].name)}</button>`).join('')}</div>
+  </div>
+  <div class="card ${!seen.length?'t-lilac':wrong.length?'t-peach':'t-mint'}" style="display:flex;align-items:center;gap:12px">
+    ${binnie(m)}
+    <div style="flex:1;min-width:0"><div class="muted">Clean score</div><div class="score">${seen.length?score+'%':'–'}</div>
+      <div>${!seen.length?'Tap the items you see.':wrong.length?`${plural(wrong.length,'thing')} to pull out`:'Perfectly sorted!'}</div></div>
+  </div>
+  ${wrong.length?`<div class="card"><h3>Fix list</h3>${wrong.map(id=>{const it=ITEM[id],B=BINS[it.bin];return `<div class="fix">${ico('x','ico sm')}<div style="flex:1"><b>${esc(it.name)}</b> <span class="binpill ${B.cls}" style="padding:3px 10px;font-size:12px">move to ${B.name}</span><div class="muted" style="margin-top:4px">${esc(it.how)}</div></div></div>`}).join('')}</div>`:''}
+  <div class="card t-sky"><div style="display:flex;gap:10px;align-items:center">
+    <input id="site" class="field" placeholder="Where? e.g. Café kitchen" value="${esc(S.site)}" autocomplete="off">
+    <button class="btn sky sm" style="width:auto;flex-shrink:0;padding:11px 18px" data-a="doclog:1" ${seen.length?'':'disabled'}>Log</button></div></div>
+  `+docLogHTML();
+}
+function docLogHTML(){
+  if(!S.docLog.length)return '';
+  const last=S.docLog.slice(-8);
+  return `<div class="card"><h3>Clean score trend</h3><div class="muted" style="margin-bottom:10px">Average ${cleanRate()}% over ${plural(S.docLog.length,'check')}</div>
+  ${last.map(l=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="dot ${(BINS[l.bin]||BINS.landfill).cls}"></span><span class="muted" style="width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.site||'Unnamed')}</span><div class="bar" style="flex:1"><i style="width:${l.score}%"></i></div><b style="width:44px;text-align:right">${l.score}%</b></div>`).join('')}
+  <button class="btn sm lilac" data-a="csvdoc:1" style="margin-top:8px">${ico('download','ico sm')}Export checks (CSV)</button></div>`;
+}
+
+function vDonate(){
+  const done=S.safe.filter(Boolean).length, all=done===SAFE.length;
+  return `${title('Donate food')}<div class="muted">Edible surplus goes to people first, compost second. Each entry saves the date, food type, weight, and recipient, so you have a donation record if your business is covered by SB 1383.</div>
+  <div class="g3">
+    <div class="card t-peach stat"><div class="num">${lbs().toFixed(1)}</div><div class="muted">lb donated</div></div>
+    <div class="card t-gold stat"><div class="num">${meals()}</div><div class="muted">meals (est.)</div></div>
+    <div class="card t-mint stat"><div class="num">${S.donations.length}</div><div class="muted">donations</div></div>
+  </div>
+  <div class="card t-lilac"><div class="sticker">${done}/${SAFE.length}</div><h3>Is it safe to donate?</h3>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${SAFE.map((s,i)=>`<button class="row" data-a="safe:${i}" aria-pressed="${S.safe[i]}">${S.safe[i]?ico('check','ico sm'):'<span class="box"></span>'}<span>${esc(s)}</span></button>`).join('')}</div>
+    <div class="bar" style="margin-top:12px"><i style="width:${done/SAFE.length*100}%"></i></div>
+  </div>
+  <div class="card t-peach">
+    <h3>Log a donation</h3>
+    <div class="g2" style="margin-top:10px">
+      <input id="lb" class="field" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Pounds" value="${esc(S.draft.lb)}">
+      <select id="food" class="field">${FOODS.map(f=>`<option ${S.food===f?'selected':''}>${f}</option>`).join('')}</select>
+    </div>
+    <div class="chips" style="margin:12px 0">${PARTNERS.map(p=>`<button class="chip ${S.org===p.n?'on':''}" data-a="org:${esc(p.n)}">${esc(p.n)}</button>`).join('')}</div>
+    <button class="btn mint" data-a="donate:1" ${all?'':'disabled'}>${ico('heart','ico sm')}${all?'Log donation':'Tick the safety checks first'}</button>
+    <button class="btn sm lilac" data-a="pickup:1" style="margin-top:14px">${ico('chat','ico sm')}Copy a pickup request for ${esc(S.org)}</button>
+  </div>
+  <div class="card"><h3>SF partners</h3>${PARTNERS.map(p=>`<div class="fix">${ico('pin','ico sm')}<div><b>${esc(p.n)}</b><div class="muted">${esc(p.t)} · ${esc(p.h)}</div></div></div>`).join('')}</div>
+  <div class="card t-mint"><h3>Donation log</h3>
+    ${S.donations.length?S.donations.slice(0,8).map(d=>`<div class="fix"><div style="flex:1"><b>${esc(d.lb)} lb ${esc(d.food)}</b><div class="muted">${esc(d.org)} · ${new Date(d.t).toLocaleDateString()}</div></div></div>`).join('')+`<button class="btn sm lilac" data-a="csvdon:1" style="margin-top:10px">${ico('download','ico sm')}Export for records (CSV)</button>`:'<div class="empty">No donations yet.</div>'}
+  </div>`;
+}
+
+function vTools(){
+  const bn=binNight(), ck=checkState(), ckn=ck.d.filter(Boolean).length;
+  const special=ITEMS.filter(i=>i[2]==='special').map(i=>ITEM[i[0]]);
+  return `${title('Tools')}
+  <div class="card t-gold"><div class="sticker">Never miss it</div>
+    <div class="hdr">${ico('moon')}<div><h3>Bin night</h3><div class="muted">${bn.label}: ${DAYS[bn.date.getDay()]} at 7 PM</div></div></div>
+    <div class="muted" style="margin:12px 0 6px">My Recology pickup day</div>
+    <div class="days">${DAYS.map((d,i)=>`<button class="chip ${S.pickDay===i?'on':''}" data-a="day:${i}">${d.slice(0,3)}</button>`).join('')}</div>
+    <button class="btn" data-a="ics:1" style="margin-top:14px">${ico('cal','ico sm')}Weekly calendar reminder</button>
+  </div>
+  <div class="card t-pink"><div class="sticker">${ckn}/${CHECK.length}</div>
+    <div class="hdr">${ico('list')}<div><h3>Bin night checklist</h3><div class="muted">Resets every week for ${DAYS[bn.date.getDay()]} night.</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${CHECK.map((c,i)=>`<button class="row" data-a="ck:${i}" aria-pressed="${ck.d[i]}">${ck.d[i]?ico('check','ico sm'):'<span class="box"></span>'}<span>${esc(c)}</span></button>`).join('')}</div>
+    <div class="bar" style="margin-top:12px"><i style="width:${ckn/CHECK.length*100}%"></i></div>
+    ${ckn===CHECK.length?`<div class="f" style="text-align:center;margin-top:10px;font-size:18px">All set. Binnie can finally sleep.</div>`:''}
+  </div>
+  <div class="card t-sky">
+    <div class="hdr">${ico('printer')}<div><h3>Print a bin sign</h3><div class="muted">Tape it above your bins. Teaches the bin for you.</div></div></div>
+    <input id="signName" class="field" style="margin-top:12px" value="${esc(S.signName)}" placeholder="Place name" autocomplete="off">
+    <button class="btn sky" data-a="print:1" style="margin-top:12px">${ico('printer','ico sm')}Print sign (English, Español, 中文)</button>
+  </div>
+  <div class="card t-mint">
+    <div class="hdr">${ico('report')}<div><h3>Impact report</h3><div class="muted">One page for your manager, landlord, or ESG file: clean scores, donations, and who's trained.</div></div></div>
+    <button class="btn mint" data-a="report:1" style="margin-top:12px">${ico('printer','ico sm')}Print impact report</button>
+  </div>
+  ${vBase44()}
+  <div class="card"><h3>Special handling in SF</h3><div class="muted" style="margin-bottom:6px">Things that never go in a regular bin.</div>
+    ${special.map(i=>`<div class="fix">${ico(i.id==='battery'?'bolt':i.id==='couch'?'box':'pin','ico sm')}<div><b>${esc(i.name)}</b><div class="muted">${esc(i.how)}</div></div></div>`).join('')}
+  </div>
+  <div class="g2"><button class="btn sm lilac" data-a="summary:1">Copy my impact</button><button class="btn sm" data-a="reset:1">Start over</button></div>
+  <div class="muted" style="text-align:center">Rules based on SF Environment and Recology guides. Check sfrecycles.org for edge cases.</div>`;
+}
+function vBase44(){
+  const st=B44.st, cls=st==='on'?'on':st==='error'?'err':'';
+  const label=st==='on'?'Connected':st==='connecting'?'Connecting...':st==='error'?'Not connected':'Local only';
+  return `<div class="card t-lilac"><div class="sticker">Cloud</div>
+    <div class="hdr">${ico('cloud')}<div><h3>Connect Base44</h3><div class="muted">Sync bin checks, donations, training and settings to your Base44 app, and turn on AI photo scanning.</div></div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0"><span class="pill ${cls}"><i></i>${label}</span>${B44.user?`<span class="pill">${esc(B44.user.email||B44.user.full_name||'Signed in')}</span>`:''}</div>
+    ${B44.msg?`<div class="muted" style="margin-bottom:10px">${esc(B44.msg)}</div>`:''}
+    <input id="b44id" class="field" placeholder="Base44 app ID" value="${esc(S.b44)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+    ${st==='on'?`<div class="g2" style="margin-top:12px"><button class="btn sm mint" data-a="b44sync:1" ${B44.busy?'disabled':''}>${B44.busy?'Syncing...':'Sync now'}</button>
+      ${B44.user?`<button class="btn sm" data-a="b44off:1">Disconnect</button>`:`<button class="btn sm" data-a="b44login:1">Sign in</button>`}</div>`
+    :`<button class="btn lilac" data-a="b44on:1" style="margin-top:12px" ${st==='connecting'?'disabled':''}>${ico('cloud','ico sm')}Connect</button>`}
+  </div>`;
+}
+
+function nav(){
+  const t=[['home','Home','home'],['scan','Scan','scan'],['doctor','Doctor','doctor'],['train','Train','grad'],['donate','Donate','heart'],['tools','Tools','tools']];
+  return `<nav class="nav">${t.map(([id,l,i])=>`<button class="tab ${S.tab===id?'on':''}" data-a="go:${id}" aria-current="${S.tab===id?'page':'false'}"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${P[i]}"/></svg>${l}</button>`).join('')}</nav>`;
+}
+
+/* ---------- Sort Sprint (30 s mini game) ---------- */
+let SP={on:false,done:false,score:0,miss:0,cur:null,end:0,tm:null,last:'',newBest:false};
+function pickRand(prev){let id;do{id=ITEMS[Math.floor(Math.random()*ITEMS.length)][0]}while(id===prev);return id}
+function stopSprint(){if(SP.tm)clearInterval(SP.tm);SP.tm=null;SP.on=false}
+function sprintStart(){stopSprint();SP={on:true,done:false,score:0,miss:0,cur:pickRand(),end:Date.now()+30000,tm:null,last:'',newBest:false};SP.tm=setInterval(sprintTick,200)}
+function sprintTick(){
+  const left=Math.max(0,SP.end-Date.now());
+  const t=document.getElementById('sprT'),b=document.getElementById('sprB');
+  if(t)t.textContent=Math.ceil(left/1000)+'s';if(b)b.style.width=(left/300)+'%';
+  if(!left){stopSprint();SP.done=true;if(SP.score>S.sprintBest){S.sprintBest=SP.score;SP.newBest=true}if(SP.score)bump();save();render()}
+}
+function vSprint(){
+  const it=ITEM[SP.cur], left=Math.max(0,SP.end-Date.now());
+  return `${title('Sort Sprint')}
+  <div style="display:flex;align-items:center;gap:10px">${ico('timer','ico sm')}<div class="bar live" style="flex:1"><i id="sprB" style="width:${left/300}%"></i></div><b id="sprT" class="f" style="width:40px;text-align:right;font-size:18px">${Math.ceil(left/1000)}s</b></div>
+  <div class="card t-sky" style="text-align:center"><div class="sticker">${SP.score} right</div><div class="muted">Which bin?</div><div class="big-item">${esc(it.name)}</div>
+  <div class="muted" style="min-height:20px">${esc(SP.last)}</div></div>
+  <div class="g2">${Object.keys(BINS).map(k=>`<button class="bigbin ${BINS[k].cls}" data-a="spr:${k}">${ico(BINS[k].ic)}${BINS[k].full}</button>`).join('')}</div>
+  <button class="chip" data-a="sprstop:1" style="align-self:center">Stop</button>`;
+}
+
+function vTrain(){
+  if(SP.on)return vSprint();
+  const T=S.train;
+  const head=`${title('Train the team')}<div class="muted">A quick 6-item bin quiz for new staff, roommates, or tenants. Score 5 out of 6 to pass and print a certificate.</div>`;
+  if(!T){
+    const log=S.trainLog.slice(-8).reverse(), passed=S.trainLog.filter(l=>l.score>=5).length;
+    const sprint=SP.done?`<div class="card ${SP.score>=10?'t-mint':'t-gold'}" style="display:flex;align-items:center;gap:12px">${SP.newBest?'<div class="sticker">New best!</div>':''}${binnie(SP.score>=10?'happy':'ok')}
+      <div style="flex:1;min-width:0"><div class="muted">Sort Sprint</div><div class="score">${SP.score}</div><div>${SP.miss?plural(SP.miss,'miss').replace('misss','misses'):'No misses!'} · best ${S.sprintBest}</div></div></div>`:'';
+    return head+sprint+`<div class="card t-lilac" style="text-align:center;display:flex;flex-direction:column;align-items:center">${binnie('ok')}
+      <input id="tname" class="field" placeholder="Who's training? e.g. Maria" value="${esc(S.draft.tname)}" autocomplete="off" style="margin:10px 0 14px">
+      <button class="btn lilac" data-a="tstart:1">${ico('grad','ico sm')}Start quiz</button></div>
+    <div class="card t-gold"><div class="sticker">Best ${S.sprintBest}</div>
+      <div class="hdr">${ico('timer')}<div><h3>Sort Sprint</h3><div class="muted">30 seconds. Sort as many items as you can. Great warm-up before the quiz.</div></div></div>
+      <button class="btn" data-a="sprint:1" style="margin-top:12px">${ico('timer','ico sm')}${SP.done?'Play again':'Start sprint'}</button></div>
+    <div class="card"><h3>Team roster</h3><div class="muted" style="margin-bottom:6px">${passed} passed · ${plural(S.trainLog.length,'attempt')}</div>
+    ${log.length?log.map(l=>`<div class="fix">${ico(l.score>=5?'check':'x','ico sm')}<div style="flex:1"><b>${esc(l.name)}</b><div class="muted">${new Date(l.t).toLocaleDateString()}</div></div><b>${l.score}/6</b></div>`).join(''):'<div class="empty">Nobody trained yet.</div>'}</div>`;
+  }
+  if(T.i>=T.qs.length){
+    const pass=T.score>=5;
+    return head+`<div class="card ${pass?'t-mint':'t-peach'}" style="display:flex;align-items:center;gap:12px">${binnie(pass?'happy':'sleepy')}
+      <div style="min-width:0"><div class="score">${T.score}/6</div><div>${pass?esc(T.name)+' passed!':'Almost there. Review the misses and try again.'}</div></div></div>
+    ${T.miss.length?`<div class="card"><h3>Review</h3>${T.miss.map(id=>{const it=ITEM[id],B=BINS[it.bin];return `<div class="fix">${ico('x','ico sm')}<div><b>${esc(it.name)}</b> <span class="binpill ${B.cls}" style="padding:3px 10px;font-size:12px">${B.name}</span><div class="muted" style="margin-top:4px">${esc(it.how)}</div></div></div>`}).join('')}</div>`:''}
+    <div class="g2">${pass?`<button class="btn mint" data-a="tcert:1">${ico('printer','ico sm')}Certificate</button>`:`<button class="btn mint" data-a="tretry:1">Try again</button>`}<button class="btn lilac" data-a="tdone:1">Done</button></div>`;
+  }
+  const it=ITEM[T.qs[T.i]];
+  return head+`<div class="bar"><i style="width:${T.i/T.qs.length*100}%"></i></div>
+  <div class="card t-sky" style="text-align:center"><div class="muted">Question ${T.i+1} of ${T.qs.length} · ${esc(T.name)}</div><div class="big-item">${esc(it.name)}</div>
+  ${T.last?`<div class="muted" style="margin-top:8px">${esc(T.last)}</div>`:''}</div>
+  <div class="g2">${Object.keys(BINS).map(k=>`<button class="bigbin ${BINS[k].cls}" data-a="tans:${k}">${ico(BINS[k].ic)}${BINS[k].full}</button>`).join('')}</div>
+  <button class="chip" data-a="tdone:1" style="align-self:center">Quit quiz</button>`;
+}
+function newQuiz(name){return {name,qs:shuffle(ITEMS.map(i=>i[0])).slice(0,6),i:0,score:0,miss:[],last:''}}
+const V={home:vHome,scan:vScan,doctor:vDoctor,train:vTrain,donate:vDonate,tools:vTools};
+function render(){
+  const a=document.activeElement, fid=a&&a.id&&a.tagName!=='BUTTON'?a.id:null;
+  let ss=null,se=null;try{ss=a.selectionStart;se=a.selectionEnd}catch(e){}
+  if(!V[S.tab])S.tab='home';
+  document.getElementById('app').innerHTML=V[S.tab]()+nav();
+  if(fid){const n=document.getElementById(fid);if(n){n.focus({preventScroll:true});try{if(ss!=null)n.setSelectionRange(ss,se)}catch(e){}}}
+}
+
+/* ---------- helpers: files ---------- */
+function download(name,text,type){
+  try{const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);flash('Downloaded '+name)}
+  catch(e){flash('Download blocked here')}
+}
+// quote + neutralise spreadsheet formulas
+const csvCell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const icsText=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function ics(){
+  const bn=binNight().date, p=n=>String(n).padStart(2,'0');
+  const dt=`${bn.getFullYear()}${p(bn.getMonth()+1)}${p(bn.getDate())}T190000`;
+  const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Binsomnia SF//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:binnight-'+Date.now()+'@binsomnia',
+    'DTSTAMP:'+now,'DTSTART:'+dt,'DURATION:PT15M','RRULE:FREQ=WEEKLY','SUMMARY:'+icsText('Bin night: roll out blue, green, black'),
+    'DESCRIPTION:'+icsText(`Recology pickup is tomorrow (${DAYS[S.pickDay]}). Batteries go in a clear bag on top of the black bin.`),
+    'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Bin night','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
+}
+function printHTML(html){document.getElementById('print').innerHTML=html;setTimeout(()=>window.print(),80)}
+function printReport(){
+  const t=new Date().toLocaleDateString(), cr=cleanRate(), passed=S.trainLog.filter(l=>l.score>=5);
+  const names=[...new Set(passed.map(l=>l.name))];
+  printHTML(`<h1>Binsomnia impact report</h1><div style="text-align:center;font-size:18px">${esc(S.signName||'')} · San Francisco · ${t}</div>
+  <div class="cols">
+    <div class="col" style="border-color:#5AAE67"><h2>Bin checks</h2><div style="font-size:40px">${cr===null?'–':cr+'%'}</div>average clean score over ${plural(S.docLog.length,'check')}</div>
+    <div class="col" style="border-color:#E4A93D"><h2>Food donated</h2><div style="font-size:40px">${lbs().toFixed(1)} lb</div>about ${plural(meals(),'meal')} in ${plural(S.donations.length,'donation')}</div>
+    <div class="col" style="border-color:#4F8FD1"><h2>Team trained</h2><div style="font-size:40px">${names.length}</div>${esc(names.join(', ')||'No one yet')}</div>
+  </div>
+  <h2 style="margin-top:22px">Most common mistakes</h2><ul>${topMistakes().map(([n,c])=>`<li>${esc(n)}: ${plural(c,'time')}</li>`).join('')||'<li>None logged</li>'}</ul>
+  <div style="margin-top:16px;font-size:14px">Generated by Binsomnia SF. Meals estimated at 1.2 lb per meal.</div>`);
+}
+function topMistakes(){const c={};S.docLog.forEach(l=>(l.wrong||'').split('; ').filter(Boolean).forEach(n=>c[n]=(c[n]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5)}
+function printCert(T){
+  printHTML(`<div style="border:8px double #A78BEA;border-radius:24px;padding:40px;text-align:center;margin-top:40px">
+  <div style="font-size:20px">Binsomnia SF</div><h1 style="font-size:46px;margin:14px 0">Certified Bin Pro</h1>
+  <div style="font-size:22px">This certifies that</div><div style="font-size:40px;margin:10px 0"><b>${esc(T.name)}</b></div>
+  <div style="font-size:20px">scored ${T.score}/6 on San Francisco's three-bin rules</div><div style="margin-top:18px">${new Date().toLocaleDateString()} · ${esc(S.signName||'')}</div></div>`);
+}
+function printSign(){
+  const L={recycle:'Recycle · Recicla · 回收',compost:'Compost · Composta · 堆肥',landfill:'Landfill · Basura · 垃圾'};
+  const col=k=>`<div class="col" style="border-color:${BINS[k].c}"><h2 style="color:${BINS[k].c}">${BINS[k].name}: ${L[k]}</h2><ul>${ITEMS.filter(i=>i[2]===k).slice(0,7).map(i=>`<li>${esc(i[1])}</li>`).join('')}</ul></div>`;
+  printHTML(`<h1>${esc(S.signName||'Sort it right')}</h1><div style="text-align:center;font-size:18px">San Francisco three-bin guide · when in doubt, scan it with Binsomnia</div>
+  <div class="cols">${col('recycle')}${col('compost')}${col('landfill')}</div>
+  <div style="margin-top:18px;font-size:17px;text-align:center"><b>Never in a bin:</b> batteries (clear bag on top of black bin), electronics, paint, bulbs, cooking oil.</div>`);
+}
+function copy(txt,ok){
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(()=>flash(ok),()=>fallbackCopy(txt,ok));else fallbackCopy(txt,ok);
+}
+function fallbackCopy(txt,ok){try{const t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(t);t.select();const r=document.execCommand('copy');t.remove();flash(r?ok:'Copy blocked')}catch(e){flash('Copy not available')}}
+// shrink big phone photos before showing / uploading
+function shrink(dataUrl,max=1024){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL('image/jpeg',.85))}catch(e){res(dataUrl)}};im.onerror=()=>res(dataUrl);im.src=dataUrl})}
+async function toFile(dataUrl,name){const b=await (await fetch(dataUrl)).blob();return new File([b],name,{type:b.type||'image/jpeg'})}
+
+/* ---------- Base44 connection (optional) ---------- */
+const B44={c:null,st:'off',user:null,msg:'',busy:false};
+let AIBUSY=false;
+const errMsg=e=>String((e&&(e.response&&e.response.data&&(e.response.data.message||e.response.data.detail)))||(e&&e.message)||e||'error').slice(0,140);
+async function b44Connect(id){
+  id=(id||'').trim();
+  if(!id){flash('Paste your Base44 app ID');return}
+  S.b44=id;save();B44.st='connecting';B44.msg='';render();
+  try{
+    const m=await import('https://esm.sh/@base44/sdk');
+    B44.c=m.createClient({appId:id});
+    B44.user=null;
+    try{if(await B44.c.auth.isAuthenticated())B44.user=await B44.c.auth.me()}catch(e){}
+    B44.st='on';render();
+    await b44Sync();
+  }catch(e){B44.c=null;B44.st='error';B44.msg='Could not connect: '+errMsg(e);render()}
+}
+const splitWrong=w=>Array.isArray(w)?w:String(w||'').split('; ').filter(Boolean);
+async function b44Sync(){
+  if(!B44.c||B44.busy)return;
+  B44.busy=true;if(S.tab==='tools')render();
+  const E=B44.c.entities;
+  try{
+    // 1) push anything made on this device that has not been sent yet
+    for(const l of S.docLog)if(!l.rid){
+      let photoUrl='';const p=PENDING[l.t];
+      if(p){try{photoUrl=(await B44.c.integrations.Core.UploadFile({file:await toFile(p,'bin.jpg')})).file_url||''}catch(e){}}
+      const r=await E.BinCheck.create({site:l.site||'',bin:l.bin,items_seen:l.seen||[],wrong_items:splitWrong(l.wrong),clean_score:l.score,photo:photoUrl,date:l.t});
+      l.rid=(r&&r.id)||'sent';delete PENDING[l.t];
+    }
+    for(const d of S.donations)if(!d.rid){const r=await E.Donation.create({pounds:+d.lb,food_type:d.food,recipient:d.org,date:d.t});d.rid=(r&&r.id)||'sent'}
+    for(const l of S.trainLog)if(!l.rid){const r=await E.TrainingResult.create({name:l.name,score:l.score,date:l.t});l.rid=(r&&r.id)||'sent'}
+    save();
+    // 2) settings: push if changed here, otherwise pull
+    const st=await E.Settings.list();
+    if(S.setDirty||!st||!st.length){
+      const data={place_name:S.signName||'',pickup_day:DAYS[S.pickDay]};
+      if(st&&st[0])await E.Settings.update(st[0].id,data);else await E.Settings.create(data);
+      S.setDirty=false;
+    }else{
+      const s=st[0];if(s.place_name)S.signName=s.place_name;const di=DAYS.indexOf(s.pickup_day);if(di>=0)S.pickDay=di;
+    }
+    // 3) pull the shared records so every device sees the same logs
+    const when=x=>x.date||x.created_date||new Date().toISOString();
+    const [bc,dn,tr]=await Promise.all([E.BinCheck.list(),E.Donation.list(),E.TrainingResult.list()]);
+    S.docLog=(bc||[]).map(x=>({t:when(x),site:x.site||'',bin:BINS[x.bin]?x.bin:'landfill',score:+x.clean_score||0,seen:x.items_seen||[],wrong:splitWrong(x.wrong_items).join('; '),rid:x.id})).sort((a,b)=>a.t<b.t?-1:1);
+    S.donations=(dn||[]).map(x=>({t:when(x),lb:+(+x.pounds||0).toFixed(1),food:x.food_type||'',org:x.recipient||'',rid:x.id})).sort((a,b)=>a.t<b.t?1:-1);
+    S.trainLog=(tr||[]).map(x=>({t:when(x),name:x.name||'Team member',score:+x.score||0,rid:x.id})).sort((a,b)=>a.t<b.t?-1:1);
+    B44.msg='Last synced '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+    save();
+  }catch(e){
+    const m=errMsg(e);
+    B44.msg='Sync failed: '+m+(/401|403|auth|login/i.test(m)?' (try Sign in)':/404|not found|entity/i.test(m)?' (check the entities exist in your Base44 app)':'');
+  }
+  B44.busy=false;render();
+}
+async function b44AI(dataUrl,items){
+  const file=await toFile(dataUrl,'item.jpg');
+  const up=await B44.c.integrations.Core.UploadFile({file});
+  // InvokeLLM runs in the identify-item backend function (Base44 blocks it in the browser)
+  const res=await B44.c.functions.invoke('identify-item',{file_url:up.file_url,items});
+  const o=res&&res.data!==undefined?res.data:res;
+  return o&&o.item_id;
+}
+function aiFn(){return typeof window.binsomniaAI==='function'?window.binsomniaAI:(B44.c&&B44.st==='on'?b44AI:null)}
+const syncSoon=()=>{if(B44.c)setTimeout(b44Sync,50)};
+
+/* ---------- actions ---------- */
+function act(a,v){
+  switch(a){
+    case 'go':if(v!=='train'||!SP.on){stopSprint();SP.done=false}S.tab=v;S.item=null;S.guess=null;window.scrollTo(0,0);break;
+    case 'sprintgo':S.tab='train';sprintStart();window.scrollTo(0,0);break;
+    case 'sprint':sprintStart();window.scrollTo(0,0);break;
+    case 'sprstop':SP.end=Date.now();sprintTick();return;
+    case 'spr':{if(!SP.on)return;const it=ITEM[SP.cur],ok=v===it.bin;if(ok)SP.score++;else SP.miss++;
+      SP.last=ok?'Right!':`${it.name}: ${BINS[it.bin].full}.`;SP.cur=pickRand(SP.cur);break}
+    case 'quiz':S.quiz=!S.quiz;S.guess=null;break;
+    case 'filter':S.filter=v;break;
+    case 'pick':S.item=v;S.guess=null;window.scrollTo(0,0);break;
+    case 'guess':{if(!S.item||S.guess!==null)return;const ok=v===ITEM[S.item].bin;S.guess=v;S.sorts++;if(ok)S.right++;bump();flash(ok?'Right bin!':'Close one. Read the tip.');break}
+    case 'back':S.item=null;S.guess=null;photo=null;break;
+    case 'docbin':S.docBin=v;S.docSeen=[];break;
+    case 'see':S.docSeen=S.docSeen.includes(v)?S.docSeen.filter(x=>x!==v):[...S.docSeen,v];break;
+    case 'doclog':{
+      if(!S.docSeen.length||!S.docBin)return;
+      const wrongIds=S.docSeen.filter(id=>ITEM[id].bin!==S.docBin);
+      const score=Math.round((S.docSeen.length-wrongIds.length)/S.docSeen.length*100);
+      const t=new Date().toISOString();
+      if(docPhoto)PENDING[t]=docPhoto;
+      S.docLog.push({t,site:S.site,bin:S.docBin,score,seen:S.docSeen.map(id=>ITEM[id].name),wrong:wrongIds.map(id=>ITEM[id].name).join('; ')});
+      S.docSeen=[];docPhoto=null;bump();flash('Check logged: '+score+'%');syncSoon();break}
+    case 'csvdoc':download('bin-checks.csv','date,site,bin,clean_score,wrong_items\n'+S.docLog.map(l=>[l.t,l.site,l.bin,l.score,l.wrong].map(csvCell).join(',')).join('\n'),'text/csv');return;
+    case 'safe':S.safe[+v]=!S.safe[+v];break;
+    case 'ck':{const c=checkState();c.d[+v]=!c.d[+v];if(c.d.every(Boolean))flash('Bins are ready. Good night, Binnie.');break}
+    case 'org':S.org=v;break;
+    case 'donate':{
+      if(S.safe.some(x=>!x)){flash('Tick the safety checks first');return}
+      const lb=parseFloat(S.draft.lb);
+      if(!(lb>0)){flash('Enter the weight in pounds');const f=document.getElementById('lb');if(f)f.focus();return}
+      S.donations.unshift({t:new Date().toISOString(),lb:+lb.toFixed(1),food:S.food,org:S.org});
+      S.safe=SAFE.map(()=>false);S.draft.lb='';bump();const mm=Math.max(1,Math.floor(lb/1.2));flash('Logged. That\'s about '+plural(mm,'meal')+'!');syncSoon();break}
+    case 'tstart':S.train=newQuiz((S.draft.tname||'').trim()||'Team member');S.draft.tname='';stopSprint();SP.done=false;window.scrollTo(0,0);break;
+    case 'tretry':S.train=newQuiz(S.train.name);break;
+    case 'tans':{const T=S.train;if(!T||T.i>=T.qs.length)return;const id=T.qs[T.i],it=ITEM[id],ok=v===it.bin;
+      if(ok)T.score++;else T.miss.push(id);
+      T.last=ok?'Last one: correct!':`Last one: ${it.name}. Right bin: ${BINS[it.bin].full}.`;T.i++;
+      if(T.i>=T.qs.length){S.trainLog.push({name:T.name,score:T.score,t:new Date().toISOString()});bump();syncSoon()}
+      break}
+    case 'tcert':if(S.train)printCert(S.train);return;
+    case 'tdone':S.train=null;break;
+    case 'report':printReport();return;
+    case 'pickup':{
+      const lb=parseFloat(S.draft.lb)||0, food=S.food||FOODS[0];
+      const txt=`Hi ${S.org} team! We have ${lb?lb+' lb of ':''}${food.toLowerCase()} ready for donation pickup today in San Francisco. It has been kept at safe temperatures, covered, and labeled. What pickup window works for you? Thank you!`;
+      copy(txt,'Pickup request copied');return}
+    case 'ai':{
+      const fn=aiFn();if(!fn||!photo||AIBUSY)return;
+      AIBUSY=true;render();flash('Looking at your photo...');
+      Promise.resolve(fn(photo,ITEMS.map(i=>({id:i[0],name:i[1]})))).then(r=>{
+        const id=r&&(ITEM[r]?r:(ITEMS.find(i=>i[1].toLowerCase()===String(r).toLowerCase())||[])[0]);
+        AIBUSY=false;
+        if(id){S.item=id;S.guess=null;save();render();flash('Looks like: '+ITEM[id].name)}else{render();flash('Not sure. Tap it in the list.')}
+      }).catch(e=>{AIBUSY=false;render();flash('AI unavailable. Tap it in the list.');console.warn(e)});return}
+    case 'csvdon':download('food-donations.csv','date,pounds,food_type,recipient\n'+S.donations.map(d=>[d.t,d.lb,d.food,d.org].map(csvCell).join(',')).join('\n'),'text/csv');return;
+    case 'day':S.pickDay=+v;S.setDirty=true;syncSoon();break;
+    case 'ics':download('bin-night.ics',ics(),'text/calendar');return;
+    case 'print':save();printSign();return;
+    case 'summary':{
+      const cr=cleanRate();
+      const txt=`My Binsomnia SF impact\nSort accuracy: ${S.sorts?Math.round(S.right/S.sorts*100):0}% over ${plural(S.sorts,'item')}\nBin clean score: ${cr===null?'–':cr+'%'} over ${plural(S.docLog.length,'check')}\nFood donated: ${lbs().toFixed(1)} lb (about ${plural(meals(),'meal')})\nStreak: ${plural(streakNow(),'day')}\nSort Sprint best: ${S.sprintBest}`;
+      copy(txt,'Copied!');return}
+    case 'b44on':b44Connect(S.b44);return;
+    case 'b44sync':b44Sync();return;
+    case 'b44login':try{B44.c.auth.redirectToLogin(location.href)}catch(e){flash('Sign in not available')}return;
+    case 'b44off':try{B44.c.auth.logout&&B44.c.auth.logout(location.href)}catch(e){}B44.c=null;B44.user=null;B44.st='off';B44.msg='';break;
+    case 'reset':{
+      if(!confirm('Clear all Binsomnia data on this device? (Records already synced to Base44 stay there.)'))return;
+      const keep=S.b44;stopSprint();SP.done=false;S=fresh();S.b44=keep;S.tab='tools';photo=null;docPhoto=null;flash('Fresh start');break}
+  }
+  save();render();
+}
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el||el.disabled)return;
+  const s=el.dataset.a,i=s.indexOf(':');act(s.slice(0,i),s.slice(i+1));
+});
+// keep typed text in state so re-renders never wipe it
+document.addEventListener('input',e=>{
+  const id=e.target.id,v=e.target.value;
+  if(id==='q'){S.q=v;save();const L=document.getElementById('list');if(L)L.innerHTML=listHTML(filtered());return}
+  if(id==='lb')S.draft.lb=v;
+  else if(id==='tname')S.draft.tname=v;
+  else if(id==='site')S.site=v;
+  else if(id==='signName'){S.signName=v;S.setDirty=true}
+  else if(id==='b44id')S.b44=v.trim();
+  else return;
+  save();
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='food'){S.food=e.target.value;save();return}
+  if(id==='signName'){syncSoon();return}
+  if(id!=='photo'&&id!=='docphoto')return;
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){flash('Please pick a photo');return}
+  const r=new FileReader();
+  r.onload=async()=>{const small=await shrink(r.result);if(id==='photo'){photo=small;flash('Got it. Now tap what it is.')}else{docPhoto=small;flash('Bin photo added')}render()};
+  r.onerror=()=>flash('Could not read that photo');
+  r.readAsDataURL(f);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='b44id'){e.preventDefault();b44Connect(S.b44)}});
+render();
+// auto-connect: ?b44=APP_ID (or ?app_id=) or a saved app ID
+(()=>{const u=new URLSearchParams(location.search);if(u.get('local')==='1')return;const id=(u.get('b44')||u.get('app_id')||S.b44||B44_APP_ID||'').trim();if(id)b44Connect(id)})();
+</script>
+</body>
+</html>

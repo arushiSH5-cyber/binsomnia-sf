@@ -1,0 +1,50 @@
+{
+  "name": "BinCheck",
+  "type": "object",
+  "properties": {
+    "site": {
+      "type": "string",
+      "description": "Where the bin was checked"
+    },
+    "bin": {
+      "type": "string",
+      "description": "recycle, compost, or landfill"
+    },
+    "items_seen": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Items seen in the bin"
+    },
+    "wrong_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Items in the wrong bin"
+    },
+    "clean_score": {
+      "type": "number",
+      "description": "Percent sorted right"
+    },
+    "photo": {
+      "type": "string",
+      "description": "Photo file URL"
+    },
+    "date": {
+      "type": "string",
+      "description": "ISO timestamp"
+    }
+  },
+  "required": [
+    "bin",
+    "clean_score"
+  ],
+  "rls": {
+    "create": true,
+    "read": true,
+    "update": true,
+    "delete": true
+  }
+}

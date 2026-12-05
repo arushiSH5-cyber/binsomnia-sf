@@ -1,0 +1,31 @@
+{
+  "name": "Donation",
+  "type": "object",
+  "properties": {
+    "pounds": {
+      "type": "number",
+      "description": "Weight in pounds"
+    },
+    "food_type": {
+      "type": "string",
+      "description": "Food type"
+    },
+    "recipient": {
+      "type": "string",
+      "description": "Partner organization"
+    },
+    "date": {
+      "type": "string",
+      "description": "ISO timestamp"
+    }
+  },
+  "required": [
+    "pounds"
+  ],
+  "rls": {
+    "create": true,
+    "read": true,
+    "update": true,
+    "delete": true
+  }
+}

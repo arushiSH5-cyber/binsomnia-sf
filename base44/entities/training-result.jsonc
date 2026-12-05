@@ -1,0 +1,28 @@
+{
+  "name": "TrainingResult",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Trainee name"
+    },
+    "score": {
+      "type": "number",
+      "description": "Score out of 6"
+    },
+    "date": {
+      "type": "string",
+      "description": "ISO timestamp"
+    }
+  },
+  "required": [
+    "name",
+    "score"
+  ],
+  "rls": {
+    "create": true,
+    "read": true,
+    "update": true,
+    "delete": true
+  }
+}

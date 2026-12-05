@@ -1,0 +1,21 @@
+{
+  "name": "Settings",
+  "type": "object",
+  "properties": {
+    "place_name": {
+      "type": "string",
+      "description": "Place name for signs and reports"
+    },
+    "pickup_day": {
+      "type": "string",
+      "description": "Recology pickup day, e.g. Tuesday"
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": true,
+    "read": true,
+    "update": true,
+    "delete": true
+  }
+}
