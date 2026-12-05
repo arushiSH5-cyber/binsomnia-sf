@@ -8,7 +8,7 @@ const out=process.argv[2], mode=process.argv[3]||'local';
   const shot=async(n,wait=700)=>{await p.waitForTimeout(wait);await p.screenshot({path:`${out}/${n}.png`});console.log('shot',n)};
   const A=(a,v)=>p.evaluate(([a,v])=>{window.print=()=>{};act(a,v);render()},[a,v]);
   if(mode==='audit'){
-    await p.goto('https://binsomnia-sf-7899f924.base44.app/',{waitUntil:'networkidle'});
+    await p.goto('http://127.0.0.1:8795/site/',{waitUntil:'networkidle'});
     await p.waitForFunction(()=>B44.st==='on',null,{timeout:30000});
     await A('go','doctor'); await A('docbin','recycle');
     await p.setInputFiles('#docphoto',process.argv[4]);
@@ -24,7 +24,7 @@ const out=process.argv[2], mode=process.argv[3]||'local';
     await b.close();return;
   }
   if(mode==='ai'){
-    await p.goto('https://binsomnia-sf-7899f924.base44.app/',{waitUntil:'networkidle'});
+    await p.goto('http://127.0.0.1:8795/site/',{waitUntil:'networkidle'});
     await p.waitForFunction(()=>B44.st==='on',null,{timeout:30000});
     await A('go','scan');
     await p.setInputFiles('#photo',process.argv[4]);

@@ -1,18 +1,86 @@
 [
- {"img":"frames/slide-1.png","say":"Meet Binnie. Binnie can't sleep until San Francisco's bins are sorted right. This is Binsomnia S F, for challenge two: teach the bin."},
- {"img":"frames/slide-2.png","say":"Sorting in San Francisco is confusing. Greasy pizza boxes go in green, plastic bags never go in blue, and batteries ride on top of the black bin. Bins never talk back, so one wrong item spoils a load and nobody learns why. And under S B thirteen eighty-three, businesses have to prove they compost and donate food."},
- {"img":"frames/slide-4.png","say":"Most waste apps stop at one photo of one item. Binsomnia audits the whole bin, and closes the feedback loop."},
- {"img":"shots/audit-1.png","t":"AI Bin Audit","s":"One photo of an open bin","say":"Open Bin Doctor and snap one photo of the bin. Binnie looks inside with A I, running in a Base44 backend function."},
- {"img":"shots/audit-3.png","t":"Every item, found","s":"Plastic bag, pizza box, cardboard, glass, can","say":"In about two seconds it found every item: a plastic bag, a greasy pizza box, cardboard, a glass bottle, and a can."},
- {"img":"shots/audit-2.png","t":"Score + fix list","s":"60% clean · 2 things to pull out","say":"Sixty percent clean. The fix list says the plastic bag goes to store take-back, and the pizza box goes in green."},
- {"img":"shots/audit-tag.png","t":"Feedback tag","s":"English, Spanish, Chinese. Tape it on the bin.","say":"One tap prints a feedback tag in English, Spanish and Chinese. Tape it on the bin. Now the bin talks back."},
- {"img":"shots/03-scan-guess.png","t":"Scan one item","s":"Quiz mode: guess the bin first","say":"For single items, scan mode makes you guess first. Greasy pizza box?"},
- {"img":"shots/04-scan-right.png","t":"Instant answer","s":"Tap Hear it and Binnie reads it aloud","say":"Green. Nailed it. Tap Hear it, and Binnie reads the answer out loud."},
- {"img":"shots/ai-3.png","t":"AI photo scan","s":"35 San Francisco items","say":"Or snap any item, and the A I picks it from thirty-five San Francisco items."},
- {"img":"shots/10-sprint.png","t":"Train the team","s":"Quiz, certificate, 30-second Sort Sprint","say":"Train the team with a quiz, a certificate, and Sort Sprint, a thirty second sorting game."},
- {"img":"shots/11-donate.png","t":"Donate food","s":"Safety checklist + SB 1383 log","say":"Donate logs surplus food with a safety checklist, ready for S B thirteen eighty-three records."},
- {"img":"shots/13-home-after.png","t":"Home","s":"Accuracy, clean score, streak, bin night","say":"Home tracks your accuracy, clean score, streak, and the countdown to bin night."},
- {"img":"frames/slide-5.png","say":"Scan, learn, audit, tag, train. That's the feedback loop."},
- {"img":"frames/slide-6.png","say":"It's one H T M L app you can install. It works offline, and syncs through Base44, so every phone in the building shares the same logs."},
- {"img":"frames/slide-7.png","say":"Now Binnie can sleep. Try it at the link on screen."}
+ {
+  "img": "frames/slide-1.png",
+  "say": "Meet Binnie. Binnie can't sleep until San Francisco's bins are sorted right. This is Binsomnia S F, for challenge two: teach the bin."
+ },
+ {
+  "img": "frames/slide-2.png",
+  "say": "Sorting in San Francisco is confusing. Greasy pizza boxes go in green, plastic bags never go in blue, and batteries ride on top of the black bin. Bins never talk back, so one wrong item spoils a load and nobody learns why. And under S B thirteen eighty-three, businesses have to prove they compost and donate food."
+ },
+ {
+  "img": "frames/slide-4.png",
+  "say": "Most waste apps stop at one photo of one item. Binsomnia audits the whole bin, and closes the feedback loop."
+ },
+ {
+  "img": "shots/audit-1.png",
+  "t": "AI Bin Audit",
+  "s": "One photo of an open bin",
+  "say": "Open Bin Doctor and snap one photo of the bin. Binnie looks inside with A I, running in a Base44 backend function."
+ },
+ {
+  "img": "shots/audit-3.png",
+  "t": "Every item, found",
+  "s": "Plastic bag, pizza box, glass bottle, can",
+  "say": "In about two seconds it spotted a plastic bag, a greasy pizza box, a glass bottle, and a can."
+ },
+ {
+  "img": "shots/audit-2.png",
+  "t": "Score + fix list",
+  "s": "50% clean \u00b7 2 things to pull out",
+  "say": "Fifty percent clean. The fix list says the plastic bag goes to store take-back, and the pizza box goes in green."
+ },
+ {
+  "img": "shots/audit-tag.png",
+  "t": "Feedback tag",
+  "s": "English, Spanish, Chinese. Tape it on the bin.",
+  "say": "One tap prints a feedback tag in English, Spanish and Chinese. Tape it on the bin. Now the bin talks back."
+ },
+ {
+  "img": "shots/03-scan-guess.png",
+  "t": "Scan one item",
+  "s": "Quiz mode: guess the bin first",
+  "say": "For single items, scan mode makes you guess first. Greasy pizza box?"
+ },
+ {
+  "img": "shots/04-scan-right.png",
+  "t": "Instant answer",
+  "s": "Tap Hear it and Binnie reads it aloud",
+  "say": "Green. Nailed it. Tap Hear it, and Binnie reads the answer out loud."
+ },
+ {
+  "img": "shots/ai-3.png",
+  "t": "AI photo scan",
+  "s": "35 San Francisco items",
+  "say": "Or snap any item, and the A I picks it from thirty-five San Francisco items."
+ },
+ {
+  "img": "shots/10-sprint.png",
+  "t": "Train the team",
+  "s": "Quiz, certificate, 30-second Sort Sprint",
+  "say": "Train the team with a quiz, a certificate, and Sort Sprint, a thirty second sorting game."
+ },
+ {
+  "img": "shots/11-donate.png",
+  "t": "Donate food",
+  "s": "Safety checklist + SB 1383 log",
+  "say": "Donate logs surplus food with a safety checklist, ready for S B thirteen eighty-three records."
+ },
+ {
+  "img": "shots/13-home-after.png",
+  "t": "Home",
+  "s": "Accuracy, clean score, streak, bin night",
+  "say": "Home tracks your accuracy, clean score, streak, and the countdown to bin night."
+ },
+ {
+  "img": "frames/slide-5.png",
+  "say": "Scan, learn, audit, tag, train. That's the feedback loop."
+ },
+ {
+  "img": "frames/slide-6.png",
+  "say": "It's one H T M L app you can install. It works offline, and syncs through Base44, so every phone in the building shares the same logs."
+ },
+ {
+  "img": "frames/slide-7.png",
+  "say": "Now Binnie can sleep. Try it at the link on screen."
+ }
 ]
