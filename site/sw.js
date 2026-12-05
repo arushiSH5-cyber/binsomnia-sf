@@ -1,7 +1,7 @@
 // Binsomnia SF service worker: lets the app open offline and be installed.
 // Pages: network first, cached copy when offline. Icons and fonts: cache first.
 // Base44 API calls (other origins, non-GET) are never cached.
-const CACHE = 'binsomnia-v1';
+const CACHE = 'binsomnia-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

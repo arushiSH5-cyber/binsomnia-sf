@@ -1,6 +1,6 @@
 # Binsomnia SF: handoff
 
-Last updated: Sat Dec 5, 2026, ~3:10 PM PT
+Last updated: Sat Dec 5, 2026, ~3:15 PM PT
 
 ## Links
 
@@ -72,7 +72,9 @@ binsomnia-sf/
 - **Faster AI scan.** The photo sent to the AI is now 640px instead of 1024px, so it uploads and reads faster. Answers are remembered per photo (last 40), so the same photo is instant the second time.
 - **7 more SF items (35 total):** tea bags and labeled compostable cups/forks (green), empty aerosol cans (blue), plastic forks and straws, rubber gloves, cigarette butts (black), and needles/sharps (special).
 - Tested locally at 390px: service worker active, all 6 files cached, 35 items listed, no sideways scroll, AI cache hit on the second scan.
-- **Not yet checked on the live site.** It needs a redeploy (command below). After deploying, open the live link on your phone and try Add to Home Screen.
+- **Checked on the live site (3:04 PM):** the service worker is active, all 6 files are cached, the offline copy is the new app, there are 35 items, and Base44 sync works.
+- **Offline status (after that check):** the Home sticker says "Offline" when there's no internet, and Tools says logs are saved on the device. When the internet comes back, the app reconnects to Base44 and syncs what you logged offline by itself, with no reload. Tested locally by faking offline/online. Redeploy to put this on the live site.
+- To try it on your phone: open the live link, then Share > Add to Home Screen (iPhone) or Install app (Android).
 
 ## How to change and redeploy
 

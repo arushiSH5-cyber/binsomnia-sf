@@ -383,7 +383,7 @@ function vHome(){
   const line = m==='happy'?'Binnie is wide awake. Your bins are sorted right!':m==='ok'?'Binnie is getting there. Sort a few more.':'Binnie can\'t sleep until the bins are sorted.';
   return `
   <div class="card t-lilac" style="display:flex;align-items:center;gap:10px;padding:16px 14px 12px">
-    ${B44.st==='on'?'<div class="sticker">Synced</div>':''}
+    ${!navigator.onLine?'<div class="sticker">Offline</div>':B44.st==='on'?'<div class="sticker">Synced</div>':''}
     ${binnie(m)}
     <div style="flex:1;min-width:0"><h1>Binsomnia</h1><div class="muted" style="margin-top:6px">San Francisco edition</div>
       <div style="margin-top:8px;font-size:15px;line-height:1.35">${line}</div></div>
@@ -680,6 +680,10 @@ async function toFile(dataUrl,name){const b=await (await fetch(dataUrl)).blob();
 const B44={c:null,st:'off',user:null,msg:'',busy:false};
 let AIBUSY=false;
 const errMsg=e=>String((e&&(e.response&&e.response.data&&(e.response.data.message||e.response.data.detail)))||(e&&e.message)||e||'error').slice(0,140);
+const OFFLINE_MSG='Offline. Logs are saved on this device and sync when you are back online.';
+// back online: reconnect (if the SDK never loaded) or push what was logged offline
+addEventListener('online',()=>{render();if(B44.c)b44Sync();else if(B44.st==='error'&&S.b44)b44Connect(S.b44)});
+addEventListener('offline',()=>{if(B44.c)B44.msg=OFFLINE_MSG;render()});
 async function b44Connect(id){
   id=(id||'').trim();
   if(!id){flash('Paste your Base44 app ID');return}
@@ -691,7 +695,7 @@ async function b44Connect(id){
     try{if(await B44.c.auth.isAuthenticated())B44.user=await B44.c.auth.me()}catch(e){}
     B44.st='on';render();
     await b44Sync();
-  }catch(e){B44.c=null;B44.st='error';B44.msg='Could not connect: '+errMsg(e);render()}
+  }catch(e){B44.c=null;B44.st='error';B44.msg=navigator.onLine?'Could not connect: '+errMsg(e):OFFLINE_MSG;render()}
 }
 const splitWrong=w=>Array.isArray(w)?w:String(w||'').split('; ').filter(Boolean);
 async function b44Sync(){
@@ -728,7 +732,7 @@ async function b44Sync(){
     save();
   }catch(e){
     const m=errMsg(e);
-    B44.msg='Sync failed: '+m+(/401|403|auth|login/i.test(m)?' (try Sign in)':/404|not found|entity/i.test(m)?' (check the entities exist in your Base44 app)':'');
+    if(!navigator.onLine)B44.msg=OFFLINE_MSG;else B44.msg='Sync failed: '+m+(/401|403|auth|login/i.test(m)?' (try Sign in)':/404|not found|entity/i.test(m)?' (check the entities exist in your Base44 app)':'');
   }
   B44.busy=false;render();
 }
