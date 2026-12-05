@@ -212,6 +212,7 @@ const P={
   pin:'M24 41 C24 41 11 28 11 19 A13 13 0 0 1 37 19 C37 28 24 41 24 41 Z M24 15 A4 4 0 1 0 24 23 A4 4 0 1 0 24 15 Z',
   box:'M8 16 L24 8 L40 16 V34 L24 42 L8 34 Z M8 16 L24 24 L40 16 M24 24 V42',
   check:'M11 25 L20 34 L37 14',
+  sound:'M8 19 H15 L25 11 V37 L15 29 H8 Z M31 18 Q35 24 31 30 M35 13 Q43 24 35 35',
   x:'M14 14 L34 34 M34 14 L14 34',
   arrow:'M10 24 H36 M27 15 L37 24 L27 33',
   sparkle:'M24 6 L27.5 20.5 L42 24 L27.5 27.5 L24 42 L20.5 27.5 L6 24 L20.5 20.5 Z',
@@ -430,6 +431,7 @@ function vScan(){
       <h3 style="margin-top:6px">${esc(it.name)}</h3>
       <div style="margin:12px 0"><span class="binpill ${B.cls}" style="font-size:18px;padding:8px 16px">${ico(B.ic,'ico sm')}${B.full}</span></div>
       <div style="font-size:16px;line-height:1.45">${esc(it.how)}</div>
+      ${'speechSynthesis' in window?`<button class="chip" data-a="say:1" style="margin-top:12px">${ico('sound','ico sm')}Hear it</button>`:''}
     </div>
     <button class="btn lilac" data-a="back:1">Scan another</button>`;
   }
@@ -469,7 +471,7 @@ function vDoctor(){
     <div style="flex:1;min-width:0"><div class="muted">Clean score</div><div class="score">${seen.length?score+'%':'–'}</div>
       <div>${!seen.length?'Tap the items you see.':wrong.length?`${plural(wrong.length,'thing')} to pull out`:'Perfectly sorted!'}</div></div>
   </div>
-  ${wrong.length?`<div class="card"><h3>Fix list</h3>${wrong.map(id=>{const it=ITEM[id],B=BINS[it.bin];return `<div class="fix">${ico('x','ico sm')}<div style="flex:1"><b>${esc(it.name)}</b> <span class="binpill ${B.cls}" style="padding:3px 10px;font-size:12px">move to ${B.name}</span><div class="muted" style="margin-top:4px">${esc(it.how)}</div></div></div>`}).join('')}</div>`:''}
+  ${wrong.length?`<div class="card"><h3>Fix list</h3><button class="chip" data-a="tag:1" style="margin-bottom:10px">${ico('printer','ico sm')}Print a feedback tag for this bin</button>${wrong.map(id=>{const it=ITEM[id],B=BINS[it.bin];return `<div class="fix">${ico('x','ico sm')}<div style="flex:1"><b>${esc(it.name)}</b> <span class="binpill ${B.cls}" style="padding:3px 10px;font-size:12px">move to ${B.name}</span><div class="muted" style="margin-top:4px">${esc(it.how)}</div></div></div>`}).join('')}</div>`:''}
   <div class="card t-sky"><div style="display:flex;gap:10px;align-items:center">
     <input id="site" class="field" placeholder="Where? e.g. Café kitchen" value="${esc(S.site)}" autocomplete="off">
     <button class="btn sky sm" style="width:auto;flex-shrink:0;padding:11px 18px" data-a="doclog:1" ${seen.length?'':'disabled'}>Log</button></div></div>
@@ -661,6 +663,17 @@ function printCert(T){
   <div style="font-size:22px">This certifies that</div><div style="font-size:40px;margin:10px 0"><b>${esc(T.name)}</b></div>
   <div style="font-size:20px">scored ${T.score}/6 on San Francisco's three-bin rules</div><div style="margin-top:18px">${new Date().toLocaleDateString()} · ${esc(S.signName||'')}</div></div>`);
 }
+// read an answer out loud (built-in browser voice, works offline)
+function sayIt(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.02;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){flash('Voice not available')}}
+// "oops" tag to tape on a contaminated bin: what was wrong and where it goes (EN/ES/ZH headers)
+function feedbackTag(bin,ids){
+  const B=BINS[bin];
+  printHTML(`<h1>Oops! Let's fix this ${esc(B.name.toLowerCase())} bin</h1>
+  <div style="text-align:center;font-size:18px">¡Ups! Revisemos este contenedor · 哎呀！這個垃圾桶需要分類</div>
+  <div class="col" style="border-color:${B.c};margin-top:18px"><h2 style="color:${B.c}">We found these in ${esc(B.full)}</h2>
+  <ul>${ids.map(id=>{const it=ITEM[id],T=BINS[it.bin];return `<li><b>${esc(it.name)}</b>: ${esc(T.full)}. ${esc(it.how)}</li>`}).join('')}</ul></div>
+  <div style="margin-top:18px;font-size:17px;text-align:center">${esc(S.site||S.signName||'')} · ${new Date().toLocaleDateString()} · Thanks for sorting right! Scan any item with Binsomnia SF.</div>`);
+}
 function printSign(){
   const L={recycle:'Recycle · Recicla · 回收',compost:'Compost · Composta · 堆肥',landfill:'Landfill · Basura · 垃圾'};
   const col=k=>`<div class="col" style="border-color:${BINS[k].c}"><h2 style="color:${BINS[k].c}">${BINS[k].name}: ${L[k]}</h2><ul>${ITEMS.filter(i=>i[2]===k).slice(0,7).map(i=>`<li>${esc(i[1])}</li>`).join('')}</ul></div>`;
@@ -766,7 +779,9 @@ function act(a,v){
     case 'filter':S.filter=v;break;
     case 'pick':S.item=v;S.guess=null;window.scrollTo(0,0);break;
     case 'guess':{if(!S.item||S.guess!==null)return;const ok=v===ITEM[S.item].bin;S.guess=v;S.sorts++;if(ok)S.right++;bump();flash(ok?'Right bin!':'Close one. Read the tip.');break}
-    case 'back':S.item=null;S.guess=null;photo=null;break;
+    case 'back':S.item=null;S.guess=null;photo=null;try{speechSynthesis.cancel()}catch(e){}break;
+    case 'say':{if(!S.item)return;const it=ITEM[S.item];sayIt(`${it.name}. ${BINS[it.bin].full}. ${it.how}`);return}
+    case 'tag':{const ids=S.docSeen.filter(id=>ITEM[id].bin!==S.docBin);if(!ids.length)return;feedbackTag(S.docBin,ids);return}
     case 'docbin':S.docBin=v;S.docSeen=[];break;
     case 'see':S.docSeen=S.docSeen.includes(v)?S.docSeen.filter(x=>x!==v):[...S.docSeen,v];break;
     case 'doclog':{

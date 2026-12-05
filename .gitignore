@@ -1,3 +1,4 @@
 original-backup.html
 .DS_Store
 node_modules/
+.env.local

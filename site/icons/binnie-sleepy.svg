@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" role="img" aria-label="Binnie the bin">
+    <defs><linearGradient id="bgsleepy2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5DBFF"/><stop offset="1" stop-color="#A78BEA"/></linearGradient></defs>
+    <g stroke="#3D3553" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 42 L32 118 Q33 123 38 123 H82 Q87 123 88 118 L96 42 Z" fill="url(#bgsleepy2)"/>
+      <path d="M36 100 V112 M60 100 V114 M84 100 V112" opacity=".35"/>
+      <rect x="15" y="29" width="90" height="15" rx="7.5" fill="#FFC6D6"/>
+      <path d="M48 29 Q60 15 72 29" fill="#fff"/>
+      <path d="M41 64 Q47 70 53 64" /><path d="M67 64 Q73 70 79 64" />
+      <ellipse cx="38" cy="76" rx="6" ry="3.5" fill="#FFC6D6" stroke="none"/><ellipse cx="82" cy="76" rx="6" ry="3.5" fill="#FFC6D6" stroke="none"/>
+      <ellipse cx="60" cy="82" rx="4" ry="5" fill="#EE90AB"/><text font-family="Baloo 2, sans-serif" x="88" y="26" font-size="18" fill="#A78BEA" stroke="none">z</text><text font-family="Baloo 2, sans-serif" x="100" y="14" font-size="13" fill="#A78BEA" stroke="none">z</text>
+    </g></svg>
