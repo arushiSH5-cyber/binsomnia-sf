@@ -1,7 +1,7 @@
 #!/bin/bash
 # build.sh <scratch dir> <out.mp4>   voice: ElevenLabs if ELEVENLABS_API_KEY in ~/Downloads/binsomnia-sf/.env.local, else macOS say
 set -e
-D=$1; OUT=$2; cd $D; mkdir -p a; rm -f a/* list.txt
+D=$1; OUT=$2; cd $D; mkdir -p a; rm -f a/c*.mp4 a/*.wav list.txt
 KEY=$(grep -s '^ELEVENLABS_API_KEY=' ~/Downloads/binsomnia-sf/.env.local | cut -d= -f2- | tr -d '"'"'"' \r')
 VOICE=${VOICE:-21m00Tcm4TlvDq8ikWAM}
 n=$(node -e "console.log(require('./scenes.json').length)")
@@ -10,7 +10,7 @@ for ((i=0;i<n;i++)); do
   txt=$(node -e "console.log(require('./scenes.json')[$i].say)")
   if [ -n "$KEY" ]; then
     node -e 'process.stdout.write(JSON.stringify({text:process.argv[1],model_id:"eleven_multilingual_v2",voice_settings:{stability:0.45,similarity_boost:0.8,style:0.35}}))' "$txt" > a/req.json
-    curl -sf -X POST "https://api.elevenlabs.io/v1/text-to-speech/$VOICE?output_format=mp3_44100_128" -H "xi-api-key: $KEY" -H "Content-Type: application/json" --data-binary @a/req.json -o a/n$ii.mp3
+    [ -s a/n$ii.mp3 ] && [ "$(md5 -q -s "$txt")" = "$(cat a/n$ii.txt 2>/dev/null)" ] || { curl -sf --retry 4 --retry-all-errors --retry-delay 2 -X POST "https://api.elevenlabs.io/v1/text-to-speech/$VOICE?output_format=mp3_44100_128" -H "xi-api-key: $KEY" -H "Content-Type: application/json" --data-binary @a/req.json -o a/n$ii.mp3 && md5 -q -s "$txt" > a/n$ii.txt; }
     ffmpeg -loglevel error -y -i a/n$ii.mp3 -ar 44100 -ac 2 a/n$ii.wav
   else
     say -v Samantha -r 190 -o a/n$ii.aiff "$txt"; ffmpeg -loglevel error -y -i a/n$ii.aiff -ar 44100 -ac 2 a/n$ii.wav

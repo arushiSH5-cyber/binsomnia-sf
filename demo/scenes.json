@@ -66,10 +66,10 @@
   "say": "Donate logs surplus food with a safety checklist, ready for S B thirteen eighty-three records."
  },
  {
-  "img": "shots/13-home-after.png",
-  "t": "Home",
-  "s": "Accuracy, clean score, streak, bin night",
-  "say": "Home tracks your accuracy, clean score, streak, and the countdown to bin night."
+  "img": "shots/12-tools.png",
+  "t": "City rules + tools",
+  "s": "SF pack built in \u00b7 more cities next",
+  "say": "Tools shows your city rule pack, bin night reminders, and trilingual signs."
  },
  {
   "img": "frames/slide-5.png",
@@ -81,6 +81,10 @@
  },
  {
   "img": "frames/slide-7.png",
+  "say": "San Francisco's rules are built in. Each new city is one rule pack: Keenable web search finds the official pages, A I builds the pack, and a person checks it before it ships."
+ },
+ {
+  "img": "frames/slide-8.png",
   "say": "Now Binnie can sleep. Try it at the link on screen."
  }
 ]

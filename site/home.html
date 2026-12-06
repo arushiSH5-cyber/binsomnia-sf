@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Binsomnia SF: teach the bin</title>
+<meta name="theme-color" content="#DCEBCA" />
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#3D3553;background:#DCEBCA;overflow-x:hidden}
+.bg{position:fixed;inset:-10%;z-index:-1;background:
+  radial-gradient(30% 30% at 18% 14%,rgba(240,196,200,.6) 0,transparent 72%),
+  radial-gradient(45% 55% at 88% 12%,#B5C99A 0,transparent 70%),
+  radial-gradient(40% 40% at 40% 50%,#F2F1E4 0,transparent 75%),
+  radial-gradient(45% 50% at 85% 88%,#C2D5AA 0,transparent 70%),
+  radial-gradient(30% 30% at 60% 85%,rgba(244,214,214,.55) 0,transparent 72%),
+  radial-gradient(40% 50% at 8% 90%,#CFE1B9 0,transparent 70%),#DCEBCA;animation:drift 20s ease-in-out infinite alternate}
+.bg::after{content:"";position:absolute;inset:0;opacity:.3;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .38 0 0 0 0 .44 0 0 0 0 .29 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes drift{to{transform:translate(2%,-2%) scale(1.04)}}
+h1,h2,h3{font-family:'Baloo 2',cursive;line-height:1.02}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px 'Baloo 2'}
+.logo img{width:44px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#3D3553;font:800 17px 'Baloo 2';padding:12px 22px;border-radius:999px;
+  background:linear-gradient(180deg,#fff,#FFD9E4);box-shadow:inset 0 2px 0 #fff,0 6px 0 #EE90AB,0 14px 20px -8px rgba(61,53,83,.45);transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px)}
+.btn.g{background:linear-gradient(180deg,#fff,#DCEBCA);box-shadow:inset 0 2px 0 #fff,0 6px 0 #849669,0 14px 20px -8px rgba(61,53,83,.45)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin:50px 0 70px}
+.hero h1{font-size:clamp(52px,8vw,104px);letter-spacing:-1px}
+.hero p{font-size:clamp(18px,2.2vw,24px);font-weight:700;color:#5d566f;margin:16px 0 26px;max-width:560px;line-height:1.4}
+.chip{display:inline-block;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;box-shadow:0 5px 0 rgba(61,53,83,.08),0 10px 20px rgba(61,53,83,.1)}
+.stage{perspective:1200px;display:flex;justify-content:center}
+.phone{width:290px;height:600px;border-radius:44px;background:#2b2538;padding:10px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(8deg);
+  box-shadow:30px 40px 0 rgba(61,53,83,.1),40px 70px 90px rgba(61,53,83,.35);transition:transform .2s ease-out;position:relative}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block}
+.binnie{position:absolute;width:150px;left:-90px;bottom:-30px;transform:translateZ(80px);filter:drop-shadow(0 20px 20px rgba(61,53,83,.3));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+.card{border-radius:30px;padding:26px;background:#fff;box-shadow:0 10px 0 rgba(61,53,83,.07),0 24px 50px rgba(61,53,83,.14),inset 0 -6px 0 rgba(61,53,83,.04);position:relative;transform-style:preserve-3d;transition:transform .15s ease-out}
+.t1{background:linear-gradient(160deg,#F6FAF0,#DCEBCA)}.t2{background:linear-gradient(160deg,#FFF2F7,#FFD9E8)}.t3{background:linear-gradient(160deg,#F1F7FF,#D8E9FB)}.t4{background:linear-gradient(160deg,#FFFAEC,#FFEDC2)}
+.sticker{position:absolute;top:-14px;right:20px;background:#3D3553;color:#fff;font:800 15px 'Baloo 2';padding:4px 14px;border-radius:999px;transform:rotate(4deg)}
+section{margin:70px 0}
+section h2{font-size:clamp(36px,5vw,60px);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card h3{font-size:28px;margin-bottom:6px}.card p{font-weight:700;color:#5d566f;line-height:1.45}
+.media{border-radius:30px;overflow:hidden;background:#2b2538;box-shadow:0 14px 0 rgba(61,53,83,.1),0 40px 80px rgba(61,53,83,.3);aspect-ratio:16/9}
+.media video,.media iframe{width:100%;height:100%;border:0;display:block}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+footer{text-align:center;font-weight:700;color:#5d566f;margin-top:60px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.phone{transform:rotateY(-10deg) rotateX(6deg);width:250px;height:520px}.binnie{left:-40px;width:110px}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <nav>
+    <div class="logo"><img src="icons/binnie-happy.svg" alt="">Binsomnia SF</div>
+    <div class="links" style="margin:0"><a class="btn g" href="#video">Watch demo</a><a class="btn" href="./">Open the app</a></div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <span class="chip">Challenge 2 · Teach the bin, recycling feedback</span>
+      <h1 style="margin-top:18px">Teach the bin.</h1>
+      <p>One photo of an open bin, and AI finds every item inside. Get a contamination score, a fix list, and a feedback tag for the bin in English, Spanish and Chinese. Built for San Francisco on Base44.</p>
+      <div class="links"><a class="btn" href="./">Try the live app</a><a class="btn g" href="slides.html">See the slides</a></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="phone" id="phone"><img src="screens/audit-2.png" alt="AI Bin Audit result: 50% clean, fix list"><img class="binnie" src="icons/binnie-happy.svg" alt=""></div>
+    </div>
+  </div>
+
+  <section id="video">
+    <h2>2-minute demo</h2>
+    <div class="media"><video src="demo.mp4" controls playsinline preload="metadata" poster="screens/cover.png"></video></div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card t1 tilt"><div class="sticker">new</div><h3>AI Bin Audit</h3><p>Photo of the whole bin, then every item, a clean score and a fix list. Most apps only check one item.</p></div>
+      <div class="card t2 tilt"><h3>Feedback tag</h3><p>Print it and tape it on the bin, so the people using it learn what went wrong. In English, Spanish and Chinese.</p></div>
+      <div class="card t3 tilt"><h3>Scan + Hear it</h3><p>Guess the bin first, then get the answer read out loud. 35 SF items.</p></div>
+      <div class="card t4 tilt"><h3>Train + Donate</h3><p>Team quiz, Sort Sprint game, and an SB 1383 food donation log.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Slides</h2>
+    <div class="media"><iframe src="slides.html" title="Binsomnia SF slides" loading="lazy"></iframe></div>
+    <p style="margin-top:12px;font-weight:700;color:#5d566f">Click the slides or use the arrow keys. <a href="slides.html" style="color:#3D3553">Open full screen</a></p>
+  </section>
+
+  <section>
+    <h2>Built on Base44</h2>
+    <div class="grid">
+      <div class="card tilt"><h3>Entities</h3><p>BinCheck, Donation, TrainingResult, Settings. Shared logs on every phone.</p></div>
+      <div class="card tilt"><h3>Backend AI</h3><p>Two functions, audit-bin and identify-item, run InvokeLLM with a strict JSON schema.</p></div>
+      <div class="card tilt"><h3>Hosting + CLI</h3><p>One deploy command ships the app, slides and functions. Installable, and works offline.</p></div>
+    </div>
+    <div class="links"><a class="btn g" href="https://github.com/arushiSH5-cyber/binsomnia-sf">GitHub repo</a><a class="btn" href="./">Open the app</a></div>
+  </section>
+
+  <footer>Binnie can sleep now. · San Francisco rules from SF Environment and Recology · voice by ElevenLabs</footer>
+</div>
+<script>
+const ph=document.getElementById('phone');
+addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;ph.style.transform=`rotateY(${-18+x*20}deg) rotateX(${8-y*14}deg)`});
+document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+</script>
+</body>
+</html>

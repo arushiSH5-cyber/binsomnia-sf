@@ -301,6 +301,16 @@ const ITEMS=[
  ['clothes','Clothes and textiles','special','Donate good ones. Worn textiles go in a clear bag in blue.','shirt shoes fabric'],
  ['couch','Couch or mattress','special','Book a bulky item pickup with Recology.','mattress sofa furniture'],
 ];
+// City rule packs. San Francisco is fully built in (ITEMS above). A new city is one pack:
+// its hauler, bin colors, official source, and its own item list, collected from the city's
+// official pages and checked by a person before it ships.
+const CITIES=[
+  {id:'sf',name:'San Francisco',hauler:'Recology',source:'sfrecycles.org',bins:'Blue · Green · Black',items:ITEMS.length,live:true},
+  {id:'oak',name:'Oakland',hauler:'city hauler',source:'official city site',live:false},
+  {id:'sj',name:'San Jose',hauler:'city hauler',source:'official city site',live:false},
+  {id:'la',name:'Los Angeles',hauler:'LA Sanitation',source:'official city site',live:false},
+  {id:'nyc',name:'New York City',hauler:'DSNY',source:'official city site',live:false},
+];
 const ITEM=Object.fromEntries(ITEMS.map(i=>[i[0],{id:i[0],name:i[1],bin:i[2],how:i[3],kw:i[4]}]));
 const ITEM_BY_NAME=Object.fromEntries(ITEMS.map(i=>[i[1],i[0]]));
 
@@ -518,7 +528,13 @@ function vDonate(){
 function vTools(){
   const bn=binNight(), ck=checkState(), ckn=ck.d.filter(Boolean).length;
   const special=ITEMS.filter(i=>i[2]==='special').map(i=>ITEM[i[0]]);
+  const city=CITIES[0];
   return `${title('Tools')}
+  <div class="card t-mint"><div class="sticker">City rules</div>
+    <div class="hdr">${ico('pin')}<div><h3>${esc(city.name)}</h3><div class="muted">${esc(city.hauler)} · ${esc(city.bins)} · ${city.items} items · rules from ${esc(city.source)}</div></div></div>
+    <div class="chips" style="margin-top:10px">${CITIES.map(c=>`<span class="chip ${c.live?'on':''}" style="${c.live?'':'opacity:.6'}">${esc(c.name)}${c.live?'':' · next'}</span>`).join('')}</div>
+    <div class="muted" style="margin-top:10px">Each city is one rule pack: its bins, its items and its official source. San Francisco is built in. More cities plug in the same way.</div>
+  </div>
   <div class="card t-gold"><div class="sticker">Never miss it</div>
     <div class="hdr">${ico('moon')}<div><h3>Bin night</h3><div class="muted">${bn.label}: ${DAYS[bn.date.getDay()]} at 7 PM</div></div></div>
     <div class="muted" style="margin:12px 0 6px">My Recology pickup day</div>
